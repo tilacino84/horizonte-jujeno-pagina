@@ -1,0 +1,3227 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Horizonte Jujeño — Armá tu marca y vendé más en Jujuy</title>
+  <meta name="description" content="Herramienta gratuita y directa para trabajadores y emprendedores de ferias, puestos y barrios de Jujuy. Armá o mejorá tu marca en 30 segundos y descargá tu ficha en PDF." />
+  <meta name="theme-color" content="#f3ede1" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/logo-horizonte.png" />
+  <meta property="og:title" content="Horizonte Jujeño — Armá tu marca y vendé más en Jujuy" />
+  <meta property="og:description" content="Herramienta gratuita y directa para trabajadores y emprendedores de ferias, puestos y barrios de Jujuy." />
+  <meta property="og:image" content="./assets/logo-horizonte.png" />
+
+  <style>
+    /* First rule prevents flash on load: warm sunlit paper */
+    html, body {
+      background: #f3ede1 !important;
+      color: #181412;
+    }
+  </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" />
+
+  <style>
+    :root {
+      --bg: #f3ede1;
+      --paper: #faf6ee;
+      --paper-glass: rgba(250, 246, 238, 0.84);
+      --ink: #181412;
+      --ink-soft: rgba(24, 20, 18, 0.76);
+      --muted: rgba(24, 20, 18, 0.56);
+      --accent: #c84b24;
+      --accent-dark: #a63b19;
+      --cobalt: #1f4b82;
+      --hairline: rgba(24, 20, 18, 0.14);
+      --hairline-strong: rgba(24, 20, 18, 0.24);
+      --shadow-card: 0 22px 50px rgba(24, 20, 18, 0.14), 0 3px 10px rgba(24, 20, 18, 0.06);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Ambient Quebrada mountain backdrop + topographic layer */
+    .stage-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(90% 55% at 50% 85%, rgba(200, 75, 36, 0.14) 0%, transparent 70%),
+        #f3ede1;
+    }
+
+    .stage-bg video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0.94;
+      animation: settleVideo 1.5s var(--ease-out-expo) both;
+      transition: opacity 0.55s var(--ease-out-expo), filter 0.55s var(--ease-out-expo);
+    }
+
+    body.is-deep .stage-bg video {
+      opacity: 0.65;
+      filter: blur(3px);
+    }
+
+    /* Directional sunlit paper scrim: top stays bright & legible, bottom shows painted ridges */
+    .stage-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, #f3ede1 0%, rgba(243, 237, 225, 0.9) 28%, rgba(243, 237, 225, 0.45) 56%, rgba(243, 237, 225, 0.14) 80%, rgba(24, 20, 18, 0.18) 100%);
+    }
+
+    /* Subtle topographic map contour lines for territorial identity */
+    .topo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640' fill='none'%3E%3Cpath d='M-40 120c110-45 190 35 300 5s185-95 310-45 130 90 130 90' stroke='%23181412' stroke-width='1.1'/%3E%3Cpath d='M-40 210c140-35 220 45 340 15s160-75 300-35 120 75 120 75' stroke='%23181412' stroke-width='1'/%3E%3Cpath d='M-40 320c100-55 210 20 330-15s180-55 290-10 120 65 120 65' stroke='%23181412' stroke-width='1.1'/%3E%3Cpath d='M-40 430c150-30 250 35 360 5s145-65 280-25 100 55 100 55' stroke='%23181412' stroke-width='1'/%3E%3Cpath d='M-40 535c120-40 215 25 325-5s175-70 295-30 110 60 110 60' stroke='%23181412' stroke-width='1.1'/%3E%3Cpath d='M160 0v640M480 0v640M0 320h640' stroke='%23181412' stroke-width='.5' stroke-dasharray='4 6'/%3E%3C/svg%3E");
+      background-size: 640px 640px;
+    }
+
+    .grain {
+      position: fixed;
+      inset: -40%;
+      width: 180%;
+      height: 180%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(24, 20, 18, 0.85) 0.75px, transparent 0.75px);
+      background-size: 3px 3px;
+    }
+
+    @keyframes settleVideo {
+      from { opacity: 0; }
+      to { opacity: 0.94; }
+    }
+
+    @keyframes blurRise {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); filter: blur(9px); }
+      to { opacity: 1; transform: none; filter: blur(0); }
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes posterDrop {
+      from { opacity: 0; transform: translateY(24px) rotate(-3.5deg) scale(0.96); }
+      to { opacity: 1; transform: rotate(-1.5deg) scale(1); }
+    }
+
+    @keyframes dotRadar {
+      0% { transform: scale(1); opacity: 0.65; }
+      75%, 100% { transform: scale(2.6); opacity: 0; }
+    }
+
+    @keyframes chipPop {
+      0% { transform: scale(0.94); }
+      55% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes cropSnap {
+      0% { transform: scale(1); opacity: 0.45; }
+      45% { transform: scale(1.35); opacity: 0.95; }
+      100% { transform: scale(1); opacity: 0.45; }
+    }
+
+    @keyframes swatchFlash {
+      0% { transform: scale(1); }
+      40% { transform: scale(0.96); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 75, 36, 0.22); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes modalSheetIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .in-blur { animation: blurRise 0.9s var(--ease-out-expo) var(--d, 0ms) both; }
+    .in-fade { animation: fadeRise 0.8s var(--ease-out-expo) var(--d, 0ms) both; }
+    .in-down { animation: fadeDown 0.7s var(--ease-out-expo) var(--d, 0ms) both; }
+    .in-poster { animation: posterDrop 0.95s var(--ease-out-expo) var(--d, 0ms) both; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .sample-card.has-gsap-tilt {
+        transition: background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+      }
+      .sample-card.has-gsap-tilt:hover {
+        transform: none;
+      }
+    }
+
+    /* Frosted paper surface */
+    .paper-glass {
+      background: var(--paper-glass);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(24, 20, 18, 0.14);
+      box-shadow: var(--shadow-card);
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .paper-glass { background: rgba(250, 246, 238, 0.96); }
+    }
+
+    /* Shell */
+    .shell {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 18px 20px;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .shell {
+        padding: 24px 40px 26px;
+        gap: 20px;
+      }
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: transparent;
+      box-shadow: 0 4px 14px rgba(24, 20, 18, 0.16);
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.25s ease;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-6deg) scale(1.07);
+      box-shadow: 0 8px 18px rgba(200, 75, 36, 0.24);
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: rgba(250, 246, 238, 0.76);
+      border: 1px solid var(--hairline);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+
+    .top-dot {
+      position: relative;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .top-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--accent);
+      animation: dotRadar 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+
+    /* Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .view { width: 100%; }
+    .view[hidden] { display: none !important; }
+
+    /* Step 1: Asymmetric Split on Desktop, Punchy Stack on Mobile */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      width: 100%;
+    }
+
+    @media (min-width: 960px) {
+      .hero-split {
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 44px;
+      }
+    }
+
+    .hero-left {
+      width: 100%;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: rgba(250, 246, 238, 0.82);
+      border: 1px solid var(--hairline);
+    }
+
+    .eyebrow-tag {
+      background: var(--accent);
+      color: #fffaf4;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .coord-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    h1.hero-title {
+      font-size: clamp(38px, 9.6vw, 76px);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      word-spacing: 0.03em;
+      color: var(--ink);
+      max-width: 12.5ch;
+    }
+
+    .hero-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      word-spacing: normal;
+      color: var(--accent);
+    }
+
+    .hero-line {
+      display: block;
+    }
+
+    .hero-lede {
+      margin-top: 13px;
+      font-size: clamp(14.5px, 3.7vw, 17px);
+      line-height: 1.48;
+      color: var(--ink-soft);
+      max-width: 46ch;
+      font-weight: 400;
+    }
+
+    .paths-label {
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Contrasting 2-path cards (NO two identical boxes) */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    @media (min-width: 640px) {
+      .paths-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+    }
+
+    .path-card {
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      width: 100%;
+      padding: 17px 18px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 128px;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease, background 0.3s ease;
+    }
+
+    .path-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Card 01: Deep Charcoal Ink Protagonist with liquid sheen */
+    .path-card--ink {
+      background: linear-gradient(155deg, #211b18 0%, #14100e 100%);
+      color: #faf6ee;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 44px rgba(24, 20, 18, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .path-card--ink::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 240, 224, 0.12) 48%, transparent 72%);
+      transform: translateX(-120%);
+      transition: transform 0.65s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .path-card--ink:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 26px 52px rgba(24, 20, 18, 0.32);
+    }
+
+    .path-card--ink:hover::after {
+      transform: translateX(120%);
+    }
+
+    /* Card 02: Sunlit Tactile Paper + Offset Print Shadow */
+    .path-card--paper {
+      background: rgba(250, 246, 238, 0.92);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      box-shadow: 5px 5px 0 rgba(24, 20, 18, 0.88);
+    }
+
+    .path-card--paper:hover {
+      transform: translate(-2px, -3px);
+      box-shadow: 7px 8px 0 var(--accent);
+    }
+
+    .path-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .path-index {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .path-card--ink .path-index { color: #ff9a6c; }
+    .path-card--paper .path-index { color: var(--cobalt); }
+
+    .path-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      transition: transform 0.3s var(--ease-out-expo);
+    }
+
+    .path-card--ink .path-arrow {
+      background: var(--accent);
+      color: #fffaf4;
+      transition: transform 0.35s var(--ease-spring), background 0.25s ease;
+    }
+
+    .path-card--paper .path-arrow {
+      background: var(--ink);
+      color: #faf6ee;
+      transition: transform 0.35s var(--ease-spring), background 0.25s ease;
+    }
+
+    .path-card:hover .path-arrow {
+      transform: translateX(4px) scale(1.06);
+    }
+
+    .path-card--paper:hover .before-after {
+      background: rgba(200, 75, 36, 0.11);
+      transition: background 0.25s ease;
+    }
+
+    .path-title {
+      font-size: clamp(21px, 4.8vw, 25px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .path-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+    }
+
+    .path-desc {
+      font-size: 13.5px;
+      line-height: 1.42;
+      font-weight: 400;
+    }
+
+    .path-card--ink .path-desc { color: rgba(250, 246, 238, 0.78); }
+    .path-card--paper .path-desc { color: var(--ink-soft); }
+
+    .before-after {
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(24, 20, 18, 0.06);
+      width: fit-content;
+    }
+
+    .before-after s {
+      opacity: 0.55;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .before-after strong {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .trust-strip {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .trust-strip span {
+      background: rgba(250, 246, 238, 0.72);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(24, 20, 18, 0.08);
+    }
+
+    /* Right column (Desktop) / Compact Preview (Mobile): Live Sample Feria Poster */
+    .showcase-wrap {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .showcase-wrap {
+        display: block;
+      }
+    }
+
+    .sample-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 24px 24px 20px;
+      background: #faf6ee;
+      color: #181412;
+      border: 1.5px solid #181412;
+      box-shadow: 10px 12px 0 rgba(24, 20, 18, 0.88), 0 32px 64px rgba(24, 20, 18, 0.22);
+      transform: rotate(-1.5deg);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.45s var(--ease-out-expo), background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .sample-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    /* Print crop marks */
+    .crop-mark {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      opacity: 0.45;
+      transition: transform 0.35s var(--ease-spring), opacity 0.25s ease;
+    }
+    .crop-tl { top: 9px; left: 9px; border-top: 1.5px solid currentColor; border-left: 1.5px solid currentColor; transform-origin: top left; }
+    .crop-tr { top: 9px; right: 9px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform-origin: top right; }
+    .crop-bl { bottom: 9px; left: 9px; border-bottom: 1.5px solid currentColor; border-left: 1.5px solid currentColor; transform-origin: bottom left; }
+    .crop-br { bottom: 9px; right: 9px; border-bottom: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform-origin: bottom right; }
+
+    .is-snapping .crop-mark {
+      animation: cropSnap 0.48s var(--ease-spring);
+    }
+
+    .sample-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .sample-stamp {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fffaf4;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+    }
+
+    .sample-name {
+      margin-top: 18px;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+    }
+
+    .sample-sub {
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    .sample-phrase {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 21px;
+      line-height: 1.22;
+    }
+
+    .sample-palette-bar {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .sample-swatch {
+      height: 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(24, 20, 18, 0.16);
+    }
+
+    .sample-tabs {
+      margin-top: 14px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sample-tab {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+      background: transparent;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sample-caption-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .sample-caption {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(250, 246, 238, 0.86);
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+    }
+
+    /* Step 2: Minimal capture form */
+    .panel-card {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+      border-radius: 24px;
+      padding: 20px 18px 24px;
+    }
+
+    @media (min-width: 700px) {
+      .panel-card {
+        padding: 28px 32px 32px;
+      }
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(24, 20, 18, 0.05);
+      border: 1px solid var(--hairline);
+      min-height: 40px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(24, 20, 18, 0.1);
+    }
+
+    .mode-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fffaf4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .panel-title {
+      font-size: clamp(24px, 5.4vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .panel-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+    }
+
+    .panel-sub {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .field-group { margin-top: 20px; }
+
+    .field-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .input-box {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 15px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(24, 20, 18, 0.2);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 15.5px;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .input-box::placeholder {
+      color: rgba(24, 20, 18, 0.42);
+    }
+
+    .input-box:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      min-height: 44px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.2px solid rgba(24, 20, 18, 0.18);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out-expo);
+    }
+
+    .chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .chip:active { transform: scale(0.97); }
+
+    .chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: #faf6ee;
+      border-color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(24, 20, 18, 0.18);
+      animation: chipPop 0.34s var(--ease-spring);
+    }
+
+    textarea.input-box {
+      min-height: 98px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .interview-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(24, 20, 18, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.42s var(--ease-out-expo);
+    }
+
+    .progress-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .interview-history {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .interview-history[hidden] { display: none !important; }
+
+    .history-pill {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 13px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(24, 20, 18, 0.12);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .history-pill:hover {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .history-pill strong {
+      color: var(--ink);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .history-edit {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .helper-row {
+      margin-top: 12px;
+    }
+
+    .helper-caption {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .chip-suggest {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px dashed rgba(24, 20, 18, 0.24);
+      background: rgba(250, 246, 238, 0.72);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    .chip-suggest:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      color: var(--ink);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .loading-card {
+      padding: 28px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .loading-card[hidden] { display: none !important; }
+
+    .loading-orb {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 26px rgba(24, 20, 18, 0.2);
+      animation: chipPop 1.4s ease-in-out infinite;
+    }
+
+    .loading-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .loading-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .loading-sub {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      max-width: 38ch;
+    }
+
+    .diagnosis-card {
+      border-radius: 18px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .diagnosis-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .engine-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(200, 75, 36, 0.12);
+      color: var(--accent-dark);
+      border: 1px solid rgba(200, 75, 36, 0.25);
+    }
+
+    .diagnosis-text {
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .sub-input { margin-top: 10px; }
+
+    .form-error {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(200, 75, 36, 0.12);
+      border: 1px solid rgba(200, 75, 36, 0.45);
+      color: #8b260b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      margin-top: 22px;
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: #faf6ee;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(24, 20, 18, 0.22);
+      transition: transform 0.28s var(--ease-spring), background 0.25s ease, border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
+      transform: translateX(-125%);
+      transition: transform 0.6s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 16px 32px rgba(200, 75, 36, 0.28);
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(125%);
+    }
+
+    .btn-primary .btn-glyph {
+      display: inline-block;
+      transition: transform 0.28s var(--ease-spring);
+    }
+
+    .btn-primary:hover .btn-glyph-right { transform: translateX(4px); }
+    .btn-primary:hover .btn-glyph-down { transform: translateY(3px); }
+
+    .btn-primary:active { transform: scale(0.985); }
+
+    /* Step 3: Result Sheet */
+    .result-wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .result-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .result-context {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      background: rgba(250, 246, 238, 0.85);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+    }
+
+    .result-context strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Live physical sign / poster card */
+    .brand-poster {
+      border-radius: 22px;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+      border: 1.5px solid rgba(24, 20, 18, 0.25);
+      box-shadow: 8px 10px 0 rgba(24, 20, 18, 0.86), 0 24px 60px rgba(24, 20, 18, 0.22);
+    }
+
+    @media (min-width: 700px) {
+      .brand-poster { padding: 30px 34px; }
+    }
+
+    .poster-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .poster-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .poster-name {
+      margin-top: 18px;
+      font-size: clamp(32px, 8.2vw, 56px);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      word-break: break-word;
+    }
+
+    .poster-subtitle {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.84;
+    }
+
+    .poster-phrase {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid currentColor;
+      border-top-color: color-mix(in srgb, currentColor 20%, transparent);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(20px, 4.8vw, 27px);
+      line-height: 1.2;
+    }
+
+    .poster-variants {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .variant-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      border-color: color-mix(in srgb, currentColor 26%, transparent);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .variant-btn[aria-pressed="true"] {
+      font-weight: 700;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 740px) {
+      .result-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .kit-card {
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .kit-card--full { grid-column: 1 / -1; }
+
+    .kit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kit-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .kit-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+
+    .btn-mini {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-mini:hover {
+      background: var(--ink);
+      color: #faf6ee;
+      border-color: var(--ink);
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .swatch {
+      border-radius: 14px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(24, 20, 18, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.25s var(--ease-spring), box-shadow 0.2s ease;
+    }
+
+    .swatch:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(24, 20, 18, 0.08);
+    }
+
+    .swatch:active {
+      transform: scale(0.97);
+    }
+
+    .swatch.is-copied {
+      animation: swatchFlash 0.45s var(--ease-spring);
+    }
+
+    .swatch-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1px solid rgba(24, 20, 18, 0.2);
+    }
+
+    .swatch-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .swatch-hex {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .palette-tip {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .phrase-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(24, 20, 18, 0.14);
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .phrase-alt {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .ideas-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .ideas-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    .idea-item {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(24, 20, 18, 0.12);
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      transition: transform 0.28s var(--ease-out-expo), border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .idea-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(24, 20, 18, 0.28);
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .idea-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fffaf4;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .idea-item:hover .idea-num {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .idea-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .idea-body {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 20px;
+    }
+
+    @media (min-width: 700px) {
+      .action-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .action-bar .btn-primary {
+        width: auto;
+        margin-top: 0;
+        padding: 14px 26px;
+      }
+    }
+
+    .action-bar .btn-primary { margin-top: 0; }
+
+    .action-secondary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.2px solid var(--hairline-strong);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: 1;
+    }
+
+    @media (min-width: 700px) {
+      .btn-ghost { flex: 0 0 auto; }
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Footer */
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(250, 246, 238, 0.78);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(24, 20, 18, 0.1);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .foot-link {
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 4px 2px;
+    }
+
+    .foot-link:hover { color: var(--accent); }
+
+    .foot-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .foot-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    /* Territorial seed modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(24, 20, 18, 0.56);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 24px;
+      }
+    }
+
+    .modal-backdrop[hidden] { display: none !important; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 760px;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 22px 20px;
+      background: #faf6ee;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 30px 80px rgba(24, 20, 18, 0.35);
+      animation: modalSheetIn 0.36s var(--ease-out-expo) both;
+    }
+
+    .stat-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 600px) {
+      .stat-pills { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .stat-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(24, 20, 18, 0.04);
+      border: 1px solid var(--hairline);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-box span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      margin-top: 12px;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: #ffffff;
+    }
+
+    table.seed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    .seed-table th, .seed-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid rgba(24, 20, 18, 0.08);
+      white-space: nowrap;
+    }
+
+    .seed-table th {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      background: rgba(24, 20, 18, 0.03);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px) scale(0.95);
+      z-index: 80;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #faf6ee;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.35s var(--ease-spring);
+      box-shadow: 0 12px 32px rgba(24, 20, 18, 0.35);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .in-blur, .in-fade, .in-down, .in-poster, .stage-bg video, .panel-card, .result-wrap, .top-dot::after, .modal-sheet, .chip[aria-pressed="true"], .is-snapping .crop-mark, .swatch.is-copied, .loading-orb {
+        animation: none !important;
+        transition: none !important;
+      }
+      .sample-card { transform: none; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+      .stage-bg, .topo-layer, .grain, .topbar, .action-bar, .result-topbar, .foot, .poster-variants, .btn-mini, .modal-backdrop, .toast, .crop-mark {
+        display: none !important;
+      }
+      .shell, .result-wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+      .kit-card, .brand-poster, .idea-item, .phrase-box {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 1px solid #d4d4d4 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body style="background:#f3ede1;color:#181412">
+  <div class="stage-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_075824_7c8a2ef3-826c-43ca-81a1-162429faa306.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="topo-layer" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar in-down" style="--d: 60ms">
+      <a href="#inicio" id="brand-home" class="brand" aria-label="Horizonte Jujeño - Volver al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <img id="brand-logo-img" src="./assets/logo-horizonte.png" alt="Logo Horizonte Jujeño" width="38" height="38" />
+        </span>
+        <span>Horizonte <span class="brand-sub">Jujeño</span></span>
+      </a>
+      <div class="top-pill">
+        <span class="top-dot" aria-hidden="true"></span>
+        <span>Jujuy · Ferias y Oficios</span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- PASO 1: ELECCIÓN EN UN TOQUE + MUESTRA VIVA -->
+      <section id="view-start" class="view" aria-label="Elegí cómo empezar">
+        <div class="hero-split">
+          <div class="hero-left">
+            <div class="eyebrow-row in-fade" style="--d: 120ms">
+              <div class="eyebrow">
+                <span class="eyebrow-tag">Gratis hoy</span>
+                <span>Sin vueltas · PDF directo</span>
+              </div>
+              <span class="coord-tag">24°11'S · JUJUY</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="hero-line in-blur" style="--d: 180ms">Tu laburo,</span>
+              <span class="hero-line in-blur" style="--d: 280ms"><em>con nombre propio.</em></span>
+            </h1>
+
+            <p class="hero-lede in-fade" style="--d: 320ms">
+              Si tenés puesto en la feria, vendés en tu barrio o hacés un oficio en Jujuy, armá acá mismo tu marca, colores, frase de cartel e ideas reales para vender más.
+            </p>
+
+            <p class="paths-label in-fade" style="--d: 390ms">Elegí en un toque por dónde arrancamos</p>
+
+            <div class="paths-grid in-fade" style="--d: 450ms">
+              <button type="button" class="path-card path-card--ink" data-choose-path="desde-cero">
+                <div class="path-top">
+                  <span class="path-index">01 / Desde cero</span>
+                  <span class="path-arrow" aria-hidden="true">→</span>
+                </div>
+                <div class="path-title">Armar <em>desde cero</em></div>
+                <p class="path-desc">Todavía no tenés nombre. Te armamos nombre, colores, frase corta para el cartel e ideas para vender más.</p>
+              </button>
+
+              <button type="button" class="path-card path-card--paper" data-choose-path="mejorar-nombre">
+                <div class="path-top">
+                  <span class="path-index">02 / Darle fuerza</span>
+                  <span class="path-arrow" aria-hidden="true">→</span>
+                </div>
+                <div class="path-title">Mejorar <em>el nombre que ya tengo</em></div>
+                <p class="path-desc">Ya te conocen así en la feria o el barrio. Lo ordenamos para que llame la atención y venda mejor.</p>
+                <span class="before-after"><s>puesto juan</s> → <strong>Puesto Juan · Perico</strong></span>
+              </button>
+            </div>
+
+            <div class="trust-strip in-fade" style="--d: 540ms">
+              <span>✓ Sin mail ni teléfono</span>
+              <span>✓ Todo en esta pantalla</span>
+              <span>✓ Descarga directa en PDF</span>
+            </div>
+          </div>
+
+          <!-- Muestra física interactiva en escritorio -->
+          <aside class="showcase-wrap" aria-label="Ejemplo real de ficha que vas a descargar">
+            <div id="sample-card" class="sample-card in-poster" style="--d: 420ms">
+              <span class="crop-mark crop-tl" aria-hidden="true"></span>
+              <span class="crop-mark crop-tr" aria-hidden="true"></span>
+              <span class="crop-mark crop-bl" aria-hidden="true"></span>
+              <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+              <div class="sample-head">
+                <span id="sample-zone">FERIA DE PERICO · JUJUY</span>
+                <span id="sample-stamp" class="sample-stamp">EJEMPLO EN VIVO</span>
+              </div>
+
+              <div id="sample-name" class="sample-name">Brasa del Norte</div>
+              <div id="sample-sub" class="sample-sub">Comida al paso · Perico</div>
+              <p id="sample-phrase" class="sample-phrase">“Recién hecho en Perico, al paso y con sabor real.”</p>
+
+              <div id="sample-palette" class="sample-palette-bar" aria-hidden="true"></div>
+
+              <div id="sample-tabs" class="sample-tabs" role="group" aria-label="Cambiar ejemplo"></div>
+            </div>
+            <div class="sample-caption-row in-fade" style="--d: 520ms">
+              <div class="sample-caption">Así queda tu cartel y ficha PDF en 30 segundos</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PASO 2: ENTREVISTA GUIADA PARA ENTENDER AL CLIENTE -->
+      <section id="view-form" class="view" hidden aria-label="Entrevista breve para armar tu marca a medida">
+        <form id="brand-form" class="panel-card paper-glass" novalidate>
+          <div class="panel-head">
+            <button type="button" id="btn-back-start" class="btn-back">← Cambiar camino</button>
+            <span id="mode-badge" class="mode-badge">Armar desde cero</span>
+          </div>
+
+          <div class="interview-progress">
+            <div class="progress-track" aria-hidden="true">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <span id="progress-label" class="progress-label">Pregunta 1 de 4</span>
+          </div>
+
+          <div id="interview-history" class="interview-history" hidden aria-label="Tus respuestas anteriores"></div>
+
+          <div id="interview-stage">
+            <h2 id="form-heading" class="panel-title">Contanos <em>con tus palabras</em> qué hacés</h2>
+            <p id="step-sub" class="panel-sub">No hace falta hablar técnico: contanos qué vendés o qué oficio hacés como se lo dirías a un vecino.</p>
+
+            <div id="existing-name-group" class="field-group" hidden>
+              <label class="field-label" for="input-existing-name">
+                <span>¿Cómo se llama tu puesto o laburo hoy?</span>
+                <span class="field-hint">Tal como te conocen</span>
+              </label>
+              <input id="input-existing-name" class="input-box" type="text" maxlength="60" placeholder="Ej: Empanadas Doña Rosa, Fletes Tito, Ropa Luján" autocomplete="off" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-step-answer">
+                <span id="step-question-label">Tu respuesta</span>
+                <span id="step-question-hint" class="field-hint">Abierto y a tu medida</span>
+              </label>
+              <textarea id="input-step-answer" class="input-box" rows="3" maxlength="320" placeholder=""></textarea>
+            </div>
+
+            <div id="step-helpers-wrap" class="helper-row">
+              <div id="step-helpers-caption" class="helper-caption">Ideas para inspirarte (tocá para sumar si querés):</div>
+              <div id="step-helpers" class="chips-grid"></div>
+            </div>
+
+            <div id="form-error" class="form-error" hidden role="alert"></div>
+
+            <button type="submit" id="btn-step-next" class="btn-primary">
+              <span id="submit-label">Siguiente pregunta</span>
+              <span class="btn-glyph btn-glyph-right" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div id="interview-loading" class="loading-card" hidden aria-live="polite">
+            <div class="loading-orb" aria-hidden="true">
+              <img src="./assets/logo-horizonte.png" alt="" width="56" height="56" />
+            </div>
+            <div class="loading-title">Armando tu marca a medida…</div>
+            <p id="loading-status" class="loading-sub">Leyendo tu historia, tu diferencial y tu zona en Jujuy.</p>
+          </div>
+        </form>
+      </section>
+
+      <!-- PASO 3: RESULTADO ÚTIL + PDF DIRECTO -->
+      <section id="view-result" class="view" hidden aria-label="Tu ficha de marca e ideas para vender más">
+        <div class="result-wrap">
+          <div class="result-topbar">
+            <button type="button" id="btn-edit-form" class="btn-back">← Editar respuestas</button>
+            <div id="result-context" class="result-context"></div>
+          </div>
+
+          <!-- Cartel en vivo con marcas de corte -->
+          <article id="brand-poster" class="brand-poster">
+            <span class="crop-mark crop-tl" aria-hidden="true"></span>
+            <span class="crop-mark crop-tr" aria-hidden="true"></span>
+            <span class="crop-mark crop-bl" aria-hidden="true"></span>
+            <span class="crop-mark crop-br" aria-hidden="true"></span>
+
+            <div class="poster-meta">
+              <span id="poster-zone-label">JUJUY · FERIA Y BARRIO</span>
+              <span id="poster-badge" class="poster-badge">DESDE CERO</span>
+            </div>
+            <h2 id="poster-name" class="poster-name">Nombre de Marca</h2>
+            <p id="poster-subtitle" class="poster-subtitle">Rubro · Zona</p>
+            <p id="poster-phrase" class="poster-phrase">“Frase corta lista para tu cartel.”</p>
+
+            <div id="poster-variants" class="poster-variants" aria-label="Opciones de nombre"></div>
+          </article>
+
+          <article id="diagnosis-card" class="diagnosis-card paper-glass">
+            <div class="diagnosis-head">
+              <span class="kit-kicker">Lo que entendimos de tu laburo</span>
+              <span id="result-engine-badge" class="engine-pill">IA a medida</span>
+            </div>
+            <p id="diagnosis-text" class="diagnosis-text"></p>
+          </article>
+
+          <div class="result-grid">
+            <article class="kit-card paper-glass">
+              <div class="kit-head">
+                <div>
+                  <div class="kit-kicker">Colores para cartel y redes</div>
+                  <h3 class="kit-title" id="palette-name">Paleta sugerida</h3>
+                </div>
+                <button type="button" id="btn-rotate-palette" class="btn-mini">Cambiar paleta</button>
+              </div>
+              <div id="swatches" class="swatches"></div>
+              <p id="palette-tip" class="palette-tip"></p>
+            </article>
+
+            <article class="kit-card paper-glass">
+              <div class="kit-head">
+                <div>
+                  <div class="kit-kicker">Para el cartel, el estado o Facebook</div>
+                  <h3 class="kit-title">Tu frase corta</h3>
+                </div>
+                <button type="button" id="btn-copy-phrase" class="btn-mini">Copiar frase</button>
+              </div>
+              <div id="phrase-box" class="phrase-box"></div>
+              <p id="phrase-alt" class="phrase-alt"></p>
+            </article>
+
+            <article class="kit-card kit-card--full paper-glass">
+              <div class="kit-head">
+                <div>
+                  <div class="kit-kicker">Bajado a tierra · Para aplicar esta semana</div>
+                  <h3 class="kit-title">4 ideas concretas para vender más</h3>
+                </div>
+              </div>
+              <ul id="ideas-list" class="ideas-list"></ul>
+            </article>
+          </div>
+
+          <div class="action-bar paper-glass">
+            <button type="button" id="btn-download-pdf" class="btn-primary">
+              <span>Descargar mi ficha en PDF</span>
+              <span class="btn-glyph btn-glyph-down" aria-hidden="true">↓</span>
+            </button>
+            <div class="action-secondary">
+              <button type="button" id="btn-copy-all" class="btn-ghost">Copiar resumen</button>
+              <button type="button" id="btn-new-start" class="btn-ghost">Probar otro laburo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot in-fade" style="--d: 600ms">
+      <span class="foot-brand">
+        <img class="foot-logo" src="./assets/logo-horizonte.png" alt="" width="22" height="22" aria-hidden="true" />
+        <span>Horizonte Jujeño · Impulso al trabajo independiente y de feria en Jujuy.</span>
+      </span>
+      <span>Gratuito · Hecho para ferias, puestos y barrios</span>
+    </footer>
+  </div>
+
+  <!-- Panel privado de administración territorial: solo accesible vía ?admin=1 o #admin -->
+  <div id="seed-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="seed-modal-title">
+    <div class="modal-sheet">
+      <div class="panel-head">
+        <div>
+          <div class="kit-kicker">Semilla para mapa, ferias y bolsa de trabajo</div>
+          <h3 id="seed-modal-title" class="kit-title">Base Territorial — Jujuy</h3>
+        </div>
+        <button type="button" id="btn-close-seed" class="btn-mini">Cerrar ✕</button>
+      </div>
+
+      <p class="panel-sub">Cada consulta ordena rubro, zona/feria y objetivo para proyectar el mapa de trabajo informal y ferias de Jujuy.</p>
+
+      <div class="stat-pills" id="seed-stats"></div>
+
+      <div class="action-secondary" style="margin-top: 12px;">
+        <button type="button" id="btn-export-csv" class="btn-mini">Exportar CSV</button>
+        <button type="button" id="btn-export-json" class="btn-mini">Exportar JSON</button>
+        <button type="button" id="btn-clear-seed" class="btn-mini">Limpiar pruebas locales</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="seed-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Rubro</th>
+              <th>Zona / Feria</th>
+              <th>Región</th>
+              <th>Objetivo</th>
+              <th>Marca</th>
+            </tr>
+          </thead>
+          <tbody id="seed-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="./semantic-engine.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      window.HORIZONTE_CONFIG = window.HORIZONTE_CONFIG || {
+        syncEndpoint: ""
+      };
+
+      const SAMPLES = [
+        {
+          tab: "Comida · Perico",
+          zone: "FERIA DE PERICO · JUJUY",
+          stamp: "DESDE CERO",
+          name: "Brasa del Norte",
+          sub: "Comida al paso · Perico",
+          phrase: "“Recién hecho en Perico, al paso y con sabor real.”",
+          bg: "#F4ECE1",
+          ink: "#1B1613",
+          accent: "#C84B24",
+          detail: "#2E5A44"
+        },
+        {
+          tab: "Oficio · Alto Comedero",
+          zone: "ALTO COMEDERO · JUJUY",
+          stamp: "MEJORA DE MARCA",
+          name: "Taller Tito · Al Día",
+          sub: "Arreglos y fletes · Jujuy",
+          phrase: "“Laburo prolijo en Alto Comedero: llegamos a horario.”",
+          bg: "#181412",
+          ink: "#FAF6EE",
+          accent: "#E0723A",
+          detail: "#5C89C4"
+        },
+        {
+          tab: "Regional · Tilcara",
+          zone: "QUEBRADA · JUJUY",
+          stamp: "DESDE CERO",
+          name: "Telar Quebrada",
+          sub: "Artesanías · Tilcara",
+          phrase: "“Hecho a mano en Jujuy con oficio y materia de acá.”",
+          bg: "#EFECE6",
+          ink: "#142038",
+          accent: "#1F57D6",
+          detail: "#D96B27"
+        }
+      ];
+
+      const SEMANTIC = window.HorizonteSemantic;
+      const PALETAS = SEMANTIC ? SEMANTIC.PALETAS : [
+        {
+          id: "cardon-terracota",
+          name: "Cardón y Terracota",
+          bg: "#F4ECE1",
+          ink: "#1B1613",
+          accent: "#C84B24",
+          detail: "#2E5A44",
+          tip: "Fondo claro tipo papel con rojo teja jujeño y verde cardón."
+        }
+      ];
+
+      const INTERVIEW_STEPS = [
+        {
+          key: "whatYouDo",
+          shortLabel: "Qué hacés",
+          title: "Contanos <em>con tus palabras</em> qué hacés",
+          titleImprove: "Contanos qué hace tu puesto o laburo",
+          sub: "Escribilo como se lo contás a un vecino, con los detalles reales de tu producto u oficio.",
+          label: "1. ¿Qué vendés o qué oficio hacés exactamente?",
+          hint: "Cuanto más concreto, mejor",
+          placeholder: "Ej: Hago empanadas salteñas al horno de barro, tortas materas por encargo, arreglo bicicletas y motos...",
+          errorMsg: "Contanos en una frase qué vendés o qué trabajo hacés.",
+          helpersCaption: "Disparadores rápidos (tocá para sumar o editar):",
+          helpers: [
+            "Comida casera al paso",
+            "Pastelería / panificación por encargo",
+            "Ropa y calzado seleccionado",
+            "Reparaciones y fletes a domicilio",
+            "Artesanías y productos regionales",
+            "Verdulería y almacén de barrio"
+          ]
+        },
+        {
+          key: "differential",
+          shortLabel: "Tu diferencial",
+          title: "¿Qué tiene de <em>especial</em> lo tuyo?",
+          sub: "Ese detalle real por el que la gente te elige o vuelve a comprarte frente a otros puestos.",
+          label: "2. ¿Qué te diferencia o cómo trabajás?",
+          hint: "Tu punto fuerte",
+          placeholder: "Ej: Masa casera amasada en el día, voy en el día sin cobrar visita cara, acepto transferencia y armo combos...",
+          errorMsg: "Contanos al menos un detalle que te diferencia o cómo trabajás.",
+          helpersCaption: "Podés sumar ideas que apliquen a tu caso:",
+          helpers: [
+            "Hecho fresco en el día",
+            "Atención en el día / a domicilio",
+            "Precio accesible y claro",
+            "Receta o técnica artesanal propia",
+            "Combos armados para llevar",
+            "Trabajo prolijo y con garantía"
+          ]
+        },
+        {
+          key: "customerAndZone",
+          shortLabel: "Zona y cliente",
+          title: "¿Dónde laburás y <em>quién te compra</em>?",
+          sub: "Nombrá tu feria, barrio o localidad de Jujuy y el tipo de cliente que querés atraer.",
+          label: "3. ¿En qué lugar de Jujuy estás y a quién le vendés?",
+          hint: "Feria, barrio y público",
+          placeholder: "Ej: Feria de Perico los sábados, a gente que pasa apurada al mediodía / Alto Comedero para familias por Facebook...",
+          errorMsg: "Decinos en qué zona, barrio o feria laburás (o a quién le vendés).",
+          helpersCaption: "Tocá tu zona para sumarla al texto:",
+          helpers: [
+            "Feria de Perico",
+            "Alto Comedero",
+            "San Salvador / Gorriti",
+            "Palpalá",
+            "San Pedro / Ramal",
+            "Tilcara / Quebrada",
+            "La Quiaca / Puna",
+            "para familias del barrio",
+            "para gente al paso"
+          ]
+        },
+        {
+          key: "goalAndTone",
+          shortLabel: "Objetivo y estilo",
+          title: "Última: ¿qué querés <em>lograr primero</em>?",
+          sub: "Elegí o escribí tu prioridad de ventas hoy y con qué estilo querés que te vean.",
+          label: "4. ¿Cuál es tu meta inmediata y qué estilo te representa?",
+          hint: "Tu prioridad hoy",
+          placeholder: "Ej: Que la gente frene en el puesto y se vea prolijo pero cercano / Vender más por WhatsApp y Facebook...",
+          errorMsg: "Contanos o tocá qué necesitás lograr primero.",
+          helpersCaption: "Tocá una prioridad para usarla o combinarla:",
+          helpers: [
+            "Que la gente frene en mi puesto · Cercano y popular",
+            "Vender más por Facebook y WhatsApp · Llamativo",
+            "Verme más prolijo y cobrar mejor · Serio y confiable",
+            "Diferenciarme de los otros puestos · Con sello jujeño"
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = "horizonte_jujeno_territorial_v1";
+
+      const state = {
+        path: "desde-cero",
+        existingName: "",
+        stepIndex: 0,
+        answers: {
+          whatYouDo: "",
+          differential: "",
+          customerAndZone: "",
+          goalAndTone: ""
+        },
+        paletteIndex: 0,
+        variantIndex: 0,
+        sampleIndex: 0,
+        engineUsed: "semantic-local",
+        isGenerating: false,
+        generated: null
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+      const views = {
+        start: $("#view-start"),
+        form: $("#view-form"),
+        result: $("#view-result")
+      };
+
+      const toastEl = $("#toast");
+      let toastTimer = null;
+
+      function prefersReducedMotion() {
+        return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      }
+
+      function hasGsap() {
+        return !prefersReducedMotion() && typeof window.gsap !== "undefined";
+      }
+
+      function snapCropMarks(el) {
+        if (!el || prefersReducedMotion()) return;
+        el.classList.remove("is-snapping");
+        void el.offsetWidth;
+        el.classList.add("is-snapping");
+      }
+
+      function waapiRise(elements, dy = 12, duration = 380, step = 45) {
+        if (prefersReducedMotion()) return;
+        const list = (Array.isArray(elements) ? elements : [elements]).filter(Boolean);
+        list.forEach((el, idx) => {
+          if (typeof el.animate !== "function") return;
+          el.animate(
+            [
+              { opacity: 0, transform: `translateY(${dy}px)` },
+              { opacity: 1, transform: "translateY(0)" }
+            ],
+            { duration, delay: idx * step, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" }
+          );
+        });
+      }
+
+      function animateSampleChange() {
+        const card = $("#sample-card");
+        snapCropMarks(card);
+        if (prefersReducedMotion()) return;
+        const textTargets = ["#sample-zone", "#sample-name", "#sample-sub", "#sample-phrase"]
+          .map((s) => $(s))
+          .filter(Boolean);
+        if (hasGsap()) {
+          window.gsap.fromTo(
+            textTargets,
+            { y: 10, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.4, stagger: 0.045, ease: "power3.out", overwrite: "auto", clearProps: "transform,opacity" }
+          );
+          window.gsap.fromTo(
+            "#sample-stamp",
+            { scale: 0.82, rotation: -4 },
+            { scale: 1, rotation: 0, duration: 0.44, ease: "back.out(2)", overwrite: "auto", clearProps: "transform" }
+          );
+          window.gsap.fromTo(
+            ".sample-swatch",
+            { scaleX: 0.35, opacity: 0 },
+            { scaleX: 1, opacity: 1, duration: 0.36, stagger: 0.04, transformOrigin: "left center", ease: "power2.out", overwrite: "auto", clearProps: "transform,opacity" }
+          );
+        } else {
+          waapiRise(textTargets, 10, 360, 40);
+        }
+      }
+
+      function animatePosterMorph() {
+        const poster = $("#brand-poster");
+        snapCropMarks(poster);
+        if (prefersReducedMotion()) return;
+        const targets = ["#poster-name", "#poster-subtitle", "#poster-phrase"].map((s) => $(s)).filter(Boolean);
+        if (hasGsap()) {
+          window.gsap.fromTo(
+            targets,
+            { y: 9, opacity: 0.2 },
+            { y: 0, opacity: 1, duration: 0.38, stagger: 0.04, ease: "power2.out", overwrite: "auto", clearProps: "transform,opacity" }
+          );
+          window.gsap.fromTo(
+            ".swatch-dot",
+            { scale: 0.6 },
+            { scale: 1, duration: 0.4, stagger: 0.045, ease: "back.out(1.8)", overwrite: "auto", clearProps: "transform" }
+          );
+        } else {
+          waapiRise(targets, 8, 320, 35);
+        }
+      }
+
+      function animateFieldReveal(el) {
+        if (!el || prefersReducedMotion()) return;
+        if (hasGsap()) {
+          window.gsap.fromTo(
+            el,
+            { y: -8, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.32, ease: "power2.out", overwrite: "auto", clearProps: "transform,opacity" }
+          );
+        } else {
+          waapiRise(el, -8, 280, 0);
+        }
+      }
+
+      function animateViewEnter(name) {
+        if (prefersReducedMotion()) return;
+        if (name === "form") {
+          const items = [
+            $("#view-form .panel-head"),
+            $("#form-heading"),
+            $("#view-form .panel-sub"),
+            ...$$("#view-form .field-group").filter((g) => !g.hidden),
+            $("#brand-form .btn-primary")
+          ].filter(Boolean);
+          if (hasGsap()) {
+            window.gsap.fromTo(
+              "#view-form .panel-card",
+              { y: 18, scale: 0.985, opacity: 0 },
+              { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "expo.out", overwrite: "auto", clearProps: "transform,opacity" }
+            );
+            window.gsap.fromTo(
+              items,
+              { y: 14, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.44, stagger: 0.05, delay: 0.05, ease: "power3.out", overwrite: "auto", clearProps: "transform,opacity" }
+            );
+          } else {
+            waapiRise(items, 14, 380, 45);
+          }
+          return;
+        }
+
+        if (name === "result") {
+          const poster = $("#brand-poster");
+          snapCropMarks(poster);
+          if (hasGsap()) {
+            const tl = window.gsap.timeline({ defaults: { ease: "power3.out", overwrite: "auto" } });
+            tl.fromTo(
+              "#view-result .result-topbar",
+              { y: 10, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.32, clearProps: "transform,opacity" }
+            )
+            .fromTo(
+              poster,
+              { y: 22, scale: 0.965, opacity: 0 },
+              { y: 0, scale: 1, opacity: 1, duration: 0.54, ease: "expo.out", clearProps: "transform,opacity" },
+              "-=0.18"
+            )
+            .fromTo(
+              "#view-result .kit-card",
+              { y: 18, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.44, stagger: 0.075, clearProps: "transform,opacity" },
+              "-=0.28"
+            )
+            .fromTo(
+              "#ideas-list .idea-item",
+              { y: 12, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.36, stagger: 0.045, clearProps: "transform,opacity" },
+              "-=0.22"
+            )
+            .fromTo(
+              "#view-result .action-bar",
+              { y: 12, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.38, clearProps: "transform,opacity" },
+              "-=0.18"
+            );
+          } else {
+            waapiRise([poster, ...$$("#view-result .kit-card"), $("#view-result .action-bar")], 16, 420, 60);
+          }
+          return;
+        }
+
+        if (name === "start") {
+          if (hasGsap()) {
+            window.gsap.fromTo(
+              "#view-start",
+              { y: 10, opacity: 0 },
+              { y: 0, opacity: 1, duration: 0.38, ease: "power3.out", overwrite: "auto", clearProps: "transform,opacity" }
+            );
+          } else {
+            waapiRise($("#view-start"), 10, 320, 0);
+          }
+        }
+      }
+
+      function initDesktopPointerPhysics() {
+        if (!hasGsap()) return;
+        const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        if (!canHover) return;
+
+        const card = $("#sample-card");
+        if (card) {
+          const releasePosterAnimation = () => {
+            card.classList.remove("in-poster");
+            card.classList.add("has-gsap-tilt");
+            window.gsap.set(card, { transformPerspective: 950, rotation: -1.5 });
+          };
+          card.addEventListener("animationend", releasePosterAnimation, { once: true });
+          setTimeout(releasePosterAnimation, 1450);
+
+          const rx = window.gsap.quickTo(card, "rotationX", { duration: 0.45, ease: "power3.out" });
+          const ry = window.gsap.quickTo(card, "rotationY", { duration: 0.45, ease: "power3.out" });
+          const rotZ = window.gsap.quickTo(card, "rotation", { duration: 0.5, ease: "power3.out" });
+          const ty = window.gsap.quickTo(card, "y", { duration: 0.45, ease: "power3.out" });
+
+          card.addEventListener("pointermove", (e) => {
+            if (window.innerWidth < 960 || !card.classList.contains("has-gsap-tilt")) return;
+            const r = card.getBoundingClientRect();
+            const nx = (e.clientX - r.left) / r.width - 0.5;
+            const ny = (e.clientY - r.top) / r.height - 0.5;
+            rx(-ny * 6.5);
+            ry(nx * 7.5);
+            rotZ(0);
+            ty(-4);
+          });
+
+          card.addEventListener("pointerleave", () => {
+            if (!card.classList.contains("has-gsap-tilt")) return;
+            rx(0);
+            ry(0);
+            rotZ(-1.5);
+            ty(0);
+          });
+        }
+
+        $$(".path-card").forEach((pCard) => {
+          const arrow = pCard.querySelector(".path-arrow");
+          if (!arrow) return;
+          const ax = window.gsap.quickTo(arrow, "x", { duration: 0.35, ease: "power3.out" });
+          const ay = window.gsap.quickTo(arrow, "y", { duration: 0.35, ease: "power3.out" });
+          pCard.addEventListener("pointermove", (e) => {
+            const r = arrow.getBoundingClientRect();
+            const dx = Math.max(-6, Math.min(6, (e.clientX - (r.left + r.width / 2)) * 0.08));
+            const dy = Math.max(-5, Math.min(5, (e.clientY - (r.top + r.height / 2)) * 0.08));
+            ax(dx + 3);
+            ay(dy);
+          });
+          pCard.addEventListener("pointerleave", () => {
+            ax(0);
+            ay(0);
+          });
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", initDesktopPointerPhysics);
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2300);
+      }
+
+      // Live Sample Poster on Step 1
+      function renderSample(idx, animate = false) {
+        state.sampleIndex = idx;
+        const s = SAMPLES[idx];
+        const card = $("#sample-card");
+        card.style.background = s.bg;
+        card.style.color = s.ink;
+        $("#sample-zone").textContent = s.zone;
+        const stamp = $("#sample-stamp");
+        stamp.textContent = s.stamp;
+        stamp.style.background = s.accent;
+        $("#sample-name").textContent = s.name;
+        $("#sample-sub").textContent = s.sub;
+        $("#sample-phrase").textContent = s.phrase;
+
+        $("#sample-palette").innerHTML = [s.bg, s.ink, s.accent, s.detail]
+          .map((hex) => `<span class="sample-swatch" style="background:${hex}"></span>`)
+          .join("");
+
+        const tabsEl = $("#sample-tabs");
+        tabsEl.innerHTML = "";
+        SAMPLES.forEach((item, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sample-tab";
+          const active = i === idx;
+          btn.setAttribute("aria-pressed", String(active));
+          btn.innerHTML = `<span>${item.tab}</span>`;
+          if (active) {
+            btn.style.background = s.ink;
+            btn.style.color = s.bg;
+            btn.style.borderColor = s.ink;
+          } else {
+            btn.style.background = "transparent";
+            btn.style.color = s.ink;
+          }
+          btn.addEventListener("click", () => {
+            if (state.sampleIndex !== i) renderSample(i, true);
+          });
+          tabsEl.appendChild(btn);
+        });
+
+        if (animate) animateSampleChange();
+      }
+
+      function switchView(name, animate = true) {
+        Object.entries(views).forEach(([key, el]) => {
+          el.hidden = key !== name;
+        });
+        document.body.classList.toggle("is-deep", name !== "start");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (animate) animateViewEnter(name);
+      }
+
+      function renderHistoryPills() {
+        const box = $("#interview-history");
+        const answered = INTERVIEW_STEPS.slice(0, state.stepIndex).filter((s) => state.answers[s.key]);
+        if (!answered.length) {
+          box.hidden = true;
+          box.innerHTML = "";
+          return;
+        }
+        box.hidden = false;
+        box.innerHTML = "";
+        if (state.path === "mejorar-nombre" && state.existingName && state.stepIndex > 0) {
+          const nameBtn = document.createElement("button");
+          nameBtn.type = "button";
+          nameBtn.className = "history-pill";
+          nameBtn.innerHTML = `<span><strong>Nombre actual:</strong>${escapeHtml(state.existingName)}</span><span class="history-edit">Editar</span>`;
+          nameBtn.addEventListener("click", () => {
+            saveCurrentStepDraft();
+            state.stepIndex = 0;
+            renderInterviewStep(true);
+          });
+          box.appendChild(nameBtn);
+        }
+        answered.forEach((step, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "history-pill";
+          btn.innerHTML = `<span><strong>${idx + 1}. ${step.shortLabel}:</strong>${escapeHtml(state.answers[step.key])}</span><span class="history-edit">Editar</span>`;
+          btn.addEventListener("click", () => {
+            saveCurrentStepDraft();
+            state.stepIndex = idx;
+            renderInterviewStep(true);
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function saveCurrentStepDraft() {
+        const step = INTERVIEW_STEPS[state.stepIndex];
+        if (!step) return;
+        const ansEl = $("#input-step-answer");
+        if (ansEl) state.answers[step.key] = ansEl.value.trim();
+        if (state.stepIndex === 0 && state.path === "mejorar-nombre") {
+          state.existingName = $("#input-existing-name").value.trim();
+        }
+      }
+
+      function renderInterviewStep(animate = false) {
+        const step = INTERVIEW_STEPS[state.stepIndex];
+        const isImprove = state.path === "mejorar-nombre";
+        const isFirst = state.stepIndex === 0;
+        const isLast = state.stepIndex === INTERVIEW_STEPS.length - 1;
+
+        $("#btn-back-start").textContent = isFirst ? "← Cambiar camino" : "← Pregunta anterior";
+        $("#progress-fill").style.width = `${((state.stepIndex + 1) / INTERVIEW_STEPS.length) * 100}%`;
+        $("#progress-label").textContent = `Pregunta ${state.stepIndex + 1} de ${INTERVIEW_STEPS.length}`;
+
+        $("#form-heading").innerHTML = isFirst && isImprove && step.titleImprove
+          ? step.titleImprove
+          : step.title;
+        $("#step-sub").textContent = step.sub;
+
+        const existingGroup = $("#existing-name-group");
+        existingGroup.hidden = !(isFirst && isImprove);
+        $("#input-existing-name").value = state.existingName || "";
+
+        $("#step-question-label").textContent = step.label;
+        $("#step-question-hint").textContent = step.hint;
+        const ansEl = $("#input-step-answer");
+        ansEl.value = state.answers[step.key] || "";
+        ansEl.placeholder = step.placeholder;
+
+        const helpersWrap = $("#step-helpers");
+        helpersWrap.innerHTML = "";
+        $("#step-helpers-caption").textContent = step.helpersCaption;
+        step.helpers.forEach((txt) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip-suggest";
+          chip.textContent = `+ ${txt}`;
+          chip.addEventListener("click", () => {
+            const current = ansEl.value.trim();
+            if (!current) {
+              ansEl.value = txt;
+            } else if (!current.toLowerCase().includes(txt.toLowerCase())) {
+              ansEl.value = `${current.replace(/[.,;]+$/, "")}, ${txt.toLowerCase()}`;
+            }
+            ansEl.focus();
+          });
+          helpersWrap.appendChild(chip);
+        });
+
+        $("#submit-label").textContent = isLast
+          ? (isImprove ? "Mejorar mi marca a medida" : "Armar mi marca a medida")
+          : "Siguiente pregunta";
+        $("#form-error").hidden = true;
+
+        renderHistoryPills();
+
+        if (animate) {
+          animateFieldReveal($("#interview-stage"));
+        }
+      }
+
+      function openForm(path) {
+        state.path = path;
+        state.stepIndex = 0;
+        const isImprove = path === "mejorar-nombre";
+        $("#mode-badge").textContent = isImprove ? "Mejorar mi nombre" : "Armar desde cero";
+        $("#interview-stage").hidden = false;
+        $("#interview-loading").hidden = true;
+        renderInterviewStep(false);
+        switchView("form");
+        setTimeout(() => {
+          if (isImprove && !state.existingName) {
+            $("#input-existing-name").focus();
+          } else {
+            $("#input-step-answer").focus();
+          }
+        }, 160);
+      }
+
+      function getResultPalettes() {
+        const g = state.generated;
+        if (g && g.palette) {
+          const exists = PALETAS.some((p) => p.id === g.palette.id || (p.bg === g.palette.bg && p.accent === g.palette.accent));
+          return exists ? PALETAS : [g.palette, ...PALETAS];
+        }
+        return PALETAS;
+      }
+
+      async function generateProposalHybrid() {
+        const payload = {
+          path: state.path,
+          existingName: state.existingName,
+          whatYouDo: state.answers.whatYouDo,
+          differential: state.answers.differential,
+          customerAndZone: state.answers.customerAndZone,
+          goalAndTone: state.answers.goalAndTone,
+          conversation: INTERVIEW_STEPS.map((step) => ({
+            question: step.label,
+            answer: state.answers[step.key] || ""
+          }))
+        };
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 11000);
+
+        try {
+          const res = await fetch("/api/generar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && data.proposal) {
+              return {
+                proposal: data.proposal,
+                engine: data.engine || "gemini"
+              };
+            }
+          }
+        } catch {
+          // Local file:// preview or offline environment falls back seamlessly below
+        } finally {
+          clearTimeout(timer);
+        }
+
+        const localProposal = SEMANTIC.buildDynamicProposal(payload);
+        return {
+          proposal: localProposal,
+          engine: "semantic-local"
+        };
+      }
+
+      function readRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveRecord(record) {
+        const list = readRecords();
+        list.unshift(record);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 500)));
+        } catch {
+          // ignore quota errors
+        }
+
+        if (window.HORIZONTE_CONFIG && window.HORIZONTE_CONFIG.syncEndpoint) {
+          fetch(window.HORIZONTE_CONFIG.syncEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(record)
+          }).catch(() => {});
+        }
+      }
+
+      function renderResult(morph = false) {
+        const g = state.generated;
+        if (!g) return;
+        const resultPalettes = getResultPalettes();
+        const pal = resultPalettes[state.paletteIndex % resultPalettes.length];
+        const variant = g.variants[state.variantIndex % g.variants.length];
+
+        $("#result-context").innerHTML = `<strong>${escapeHtml(g.rubroVisible)}</strong> · ${escapeHtml(g.zonaVisible)}`;
+        $("#diagnosis-text").textContent = g.diagnosis || "";
+        $("#result-engine-badge").textContent = state.engineUsed === "gemini" ? "IA a medida · Gemini" : "Análisis semántico local";
+
+        const poster = $("#brand-poster");
+        poster.style.background = pal.bg;
+        poster.style.color = pal.ink;
+
+        $("#poster-zone-label").textContent = `${g.zonaCorta.toUpperCase()} · JUJUY`;
+        const badge = $("#poster-badge");
+        badge.textContent = state.path === "mejorar-nombre" ? "SALTO DE MARCA" : "MARCA NUEVA";
+        badge.style.background = pal.accent;
+        badge.style.color = "#ffffff";
+
+        const nameEl = $("#poster-name");
+        nameEl.textContent = variant.name;
+        nameEl.style.color = pal.ink;
+
+        $("#poster-subtitle").textContent = variant.subtitle;
+        $("#poster-phrase").textContent = `“${g.phraseMain}”`;
+
+        const varWrap = $("#poster-variants");
+        varWrap.innerHTML = "";
+        g.variants.forEach((v, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "variant-btn";
+          const active = idx === state.variantIndex;
+          btn.setAttribute("aria-pressed", String(active));
+          btn.textContent = `${v.style}: ${v.name}`;
+          btn.style.background = active ? pal.accent : "transparent";
+          btn.style.color = active ? "#ffffff" : pal.ink;
+          btn.style.borderColor = active ? pal.accent : "currentColor";
+          btn.addEventListener("click", () => {
+            if (state.variantIndex !== idx) {
+              state.variantIndex = idx;
+              renderResult(true);
+            }
+          });
+          varWrap.appendChild(btn);
+        });
+
+        $("#palette-name").textContent = pal.name;
+        $("#palette-tip").textContent = `${pal.tip} (${variant.note})`;
+
+        const swatchDefs = [
+          { role: "Fondo de cartel", hex: pal.bg },
+          { role: "Letra principal", hex: pal.ink },
+          { role: "Color que llama", hex: pal.accent },
+          { role: "Detalle / precio", hex: pal.detail }
+        ];
+        const swWrap = $("#swatches");
+        swWrap.innerHTML = "";
+        swatchDefs.forEach((s) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch";
+          btn.innerHTML = `
+            <span class="swatch-dot" style="background:${s.hex}"></span>
+            <span>
+              <span class="swatch-role">${s.role}</span>
+              <span class="swatch-hex">${s.hex}</span>
+            </span>
+          `;
+          btn.addEventListener("click", () => {
+            btn.classList.remove("is-copied");
+            void btn.offsetWidth;
+            btn.classList.add("is-copied");
+            copyText(s.hex, `Color ${s.hex} copiado`);
+          });
+          swWrap.appendChild(btn);
+        });
+
+        $("#phrase-box").textContent = g.phraseMain;
+        $("#phrase-alt").textContent = `Opción alternativa: “${g.phraseAlt}”`;
+
+        const ideasEl = $("#ideas-list");
+        ideasEl.innerHTML = "";
+        g.ideas.forEach((idea, idx) => {
+          const li = document.createElement("li");
+          li.className = "idea-item";
+          li.innerHTML = `
+            <span class="idea-num">0${idx + 1}</span>
+            <div>
+              <div class="idea-title">${idea.title}</div>
+              <p class="idea-body">${idea.body}</p>
+            </div>
+          `;
+          ideasEl.appendChild(li);
+        });
+
+        if (morph) animatePosterMorph();
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+        } catch {
+          showToast("No se pudo copiar automático; seleccionalo manual.");
+        }
+      }
+
+      function buildSummaryText() {
+        const g = state.generated;
+        const resultPalettes = getResultPalettes();
+        const pal = resultPalettes[state.paletteIndex % resultPalettes.length];
+        const v = g.variants[state.variantIndex % g.variants.length];
+        return [
+          `${v.name} — ${v.subtitle}`,
+          g.diagnosis ? `Enfoque: ${g.diagnosis}` : "",
+          `Frase: "${g.phraseMain}"`,
+          `Colores (${pal.name}): Fondo ${pal.bg} | Letra ${pal.ink} | Acento ${pal.accent} | Detalle ${pal.detail}`,
+          "",
+          "Ideas para vender más:",
+          ...g.ideas.map((i, idx) => `${idx + 1}. ${i.title}: ${i.body}`),
+          "",
+          "Armado gratis en Horizonte Jujeño"
+        ].filter(Boolean).join("\n");
+      }
+
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        const num = parseInt(clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function downloadPDF() {
+        const g = state.generated;
+        if (!g) return;
+        const resultPalettes = getResultPalettes();
+        const pal = resultPalettes[state.paletteIndex % resultPalettes.length];
+        const v = g.variants[state.variantIndex % g.variants.length];
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast("Abriendo versión para guardar como PDF...");
+          window.print();
+          return;
+        }
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: "mm", format: "a4" });
+        const pageW = 210;
+        const margin = 16;
+        const contentW = pageW - margin * 2;
+
+        const bgRgb = hexToRgb(pal.bg);
+        const inkRgb = hexToRgb(pal.ink);
+        const accRgb = hexToRgb(pal.accent);
+        const detRgb = hexToRgb(pal.detail);
+
+        doc.setFillColor(...bgRgb);
+        doc.rect(0, 0, pageW, 74, "F");
+
+        doc.setFillColor(...accRgb);
+        doc.rect(0, 74, pageW, 2.5, "F");
+
+        doc.setTextColor(...accRgb);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text(`HORIZONTE JUJEÑO  ·  ${g.zonaCorta.toUpperCase()} · JUJUY`, margin, 16);
+
+        doc.setTextColor(...inkRgb);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(26);
+        const nameLines = doc.splitTextToSize(v.name, contentW);
+        doc.text(nameLines, margin, 31);
+
+        const afterNameY = 31 + nameLines.length * 10;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10.5);
+        doc.text(v.subtitle, margin, afterNameY + 1);
+
+        doc.setFont("helvetica", "italic");
+        doc.setFontSize(13);
+        const phraseLines = doc.splitTextToSize(`"${g.phraseMain}"`, contentW);
+        doc.text(phraseLines, margin, Math.min(64, afterNameY + 10));
+
+        let y = 85;
+        if (g.diagnosis) {
+          doc.setTextColor(75, 68, 62);
+          doc.setFont("helvetica", "italic");
+          doc.setFontSize(9.2);
+          const diagLines = doc.splitTextToSize(g.diagnosis, contentW);
+          doc.text(diagLines, margin, y);
+          y += diagLines.length * 4.3 + 5;
+        }
+
+        doc.setTextColor(25, 22, 20);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text(`PALETA DE COLORES SUGERIDA — ${pal.name.toUpperCase()}`, margin, y);
+        y += 6;
+
+        const sw = [
+          { label: "Fondo cartel", hex: pal.bg, rgb: bgRgb },
+          { label: "Letra", hex: pal.ink, rgb: inkRgb },
+          { label: "Acento", hex: pal.accent, rgb: accRgb },
+          { label: "Detalle", hex: pal.detail, rgb: detRgb }
+        ];
+        const boxW = (contentW - 9) / 4;
+        sw.forEach((s, idx) => {
+          const x = margin + idx * (boxW + 3);
+          doc.setFillColor(...s.rgb);
+          doc.setDrawColor(210, 205, 198);
+          doc.roundedRect(x, y, boxW, 13, 2, 2, "FD");
+          doc.setTextColor(35, 32, 30);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8.5);
+          doc.text(s.label, x, y + 18);
+          doc.setFont("helvetica", "normal");
+          doc.setTextColor(100, 95, 90);
+          doc.text(s.hex, x, y + 22.5);
+        });
+
+        y += 29;
+        doc.setTextColor(70, 65, 60);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.5);
+        const tipLines = doc.splitTextToSize(pal.tip, contentW);
+        doc.text(tipLines, margin, y);
+        y += tipLines.length * 4.5 + 8;
+
+        doc.setTextColor(25, 22, 20);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("4 IDEAS PRÁCTICAS PARA VENDER MÁS HOY", margin, y);
+        y += 7;
+
+        g.ideas.forEach((idea, idx) => {
+          doc.setFillColor(248, 245, 240);
+          const bodyLines = doc.splitTextToSize(idea.body, contentW - 14);
+          const cardH = 11 + bodyLines.length * 4.4;
+          doc.roundedRect(margin, y, contentW, cardH, 2.5, 2.5, "F");
+
+          doc.setTextColor(...accRgb);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(10);
+          doc.text(`0${idx + 1}. ${idea.title}`, margin + 5, y + 6.5);
+
+          doc.setTextColor(55, 52, 48);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9.3);
+          doc.text(bodyLines, margin + 5, y + 12);
+
+          y += cardH + 4;
+        });
+
+        doc.setDrawColor(225, 220, 214);
+        doc.line(margin, 276, pageW - margin, 276);
+        doc.setTextColor(120, 115, 110);
+        doc.setFontSize(8.5);
+        doc.text(`Horizonte Jujeño · ${g.rubroVisible} · ${g.zonaVisible} · ${new Date().toLocaleDateString("es-AR")}`, margin, 284);
+
+        try {
+          const logoEl = $("#brand-logo-img");
+          if (logoEl && logoEl.complete && logoEl.naturalWidth > 0) {
+            const c = document.createElement("canvas");
+            c.width = 160;
+            c.height = 160;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(logoEl, 0, 0, 160, 160);
+            const dataUrl = c.toDataURL("image/png");
+            doc.addImage(dataUrl, "PNG", pageW - margin - 12, 277.5, 12, 12);
+          }
+        } catch {
+          // Local file:// origin skips canvas export safely
+        }
+
+        const slug = v.name.toLowerCase().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "mi-marca";
+        doc.save(`horizonte-jujeno-${slug}.pdf`);
+        showToast("PDF descargado");
+      }
+
+      function renderSeedModal() {
+        const records = readRecords();
+        const byMacro = {};
+        const byRubro = {};
+        records.forEach((r) => {
+          byMacro[r.localidadMacro] = (byMacro[r.localidadMacro] || 0) + 1;
+          byRubro[r.rubroLabel] = (byRubro[r.rubroLabel] || 0) + 1;
+        });
+
+        const topZona = Object.entries(byMacro).sort((a, b) => b[1] - a[1])[0]?.[0] || "—";
+        const topRubro = Object.entries(byRubro).sort((a, b) => b[1] - a[1])[0]?.[0] || "—";
+
+        $("#seed-stats").innerHTML = `
+          <div class="stat-box"><strong>${records.length}</strong><span>Registros totales</span></div>
+          <div class="stat-box"><strong>${topZona}</strong><span>Región principal</span></div>
+          <div class="stat-box"><strong>${topRubro}</strong><span>Rubro más pedido</span></div>
+        `;
+
+        const tbody = $("#seed-tbody");
+        if (!records.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:18px;">Todavía no hay registros en este navegador. Armá una propuesta para ver cómo se ordena por rubro y zona.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = records.slice(0, 40).map((r) => `
+          <tr>
+            <td>${new Date(r.createdAt).toLocaleDateString("es-AR")}</td>
+            <td>${escapeHtml(r.rubroLabel)}</td>
+            <td>${escapeHtml(r.zonaLabel)}</td>
+            <td>${escapeHtml(r.localidadMacro)}</td>
+            <td>${escapeHtml(r.objetivoLabel)}</td>
+            <td>${escapeHtml(r.selectedName)}</td>
+          </tr>
+        `).join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function downloadBlob(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      $$("[data-choose-path]").forEach((btn) => {
+        btn.addEventListener("click", () => openForm(btn.dataset.choosePath));
+      });
+
+      $("#brand-home").addEventListener("click", (e) => {
+        e.preventDefault();
+        switchView("start");
+      });
+
+      $("#btn-back-start").addEventListener("click", () => {
+        if (state.isGenerating) return;
+        saveCurrentStepDraft();
+        if (state.stepIndex > 0) {
+          state.stepIndex -= 1;
+          renderInterviewStep(true);
+          return;
+        }
+        switchView("start");
+      });
+      $("#btn-edit-form").addEventListener("click", () => {
+        state.stepIndex = 0;
+        $("#interview-stage").hidden = false;
+        $("#interview-loading").hidden = true;
+        renderInterviewStep(false);
+        switchView("form");
+      });
+      $("#btn-new-start").addEventListener("click", () => switchView("start"));
+
+      $("#brand-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (state.isGenerating) return;
+        const errEl = $("#form-error");
+        const step = INTERVIEW_STEPS[state.stepIndex];
+        saveCurrentStepDraft();
+
+        if (state.stepIndex === 0 && state.path === "mejorar-nombre" && !state.existingName) {
+          errEl.textContent = "Escribí cómo se llama tu puesto o laburo hoy para poder mejorarlo.";
+          errEl.hidden = false;
+          $("#input-existing-name").focus();
+          return;
+        }
+
+        if (!state.answers[step.key]) {
+          errEl.textContent = step.errorMsg;
+          errEl.hidden = false;
+          $("#input-step-answer").focus();
+          return;
+        }
+
+        errEl.hidden = true;
+
+        if (state.stepIndex < INTERVIEW_STEPS.length - 1) {
+          state.stepIndex += 1;
+          renderInterviewStep(true);
+          setTimeout(() => $("#input-step-answer").focus(), 90);
+          return;
+        }
+
+        state.isGenerating = true;
+        $("#interview-stage").hidden = true;
+        $("#interview-loading").hidden = false;
+        const loadingMsgs = [
+          "Leyendo tu historia, tu diferencial y tu zona en Jujuy…",
+          "Buscando nombres y frases pensadas para tus clientes…",
+          "Armando paleta de cartel e ideas concretas de venta…"
+        ];
+        let msgIdx = 0;
+        $("#loading-status").textContent = loadingMsgs[0];
+        const msgTimer = setInterval(() => {
+          msgIdx = (msgIdx + 1) % loadingMsgs.length;
+          $("#loading-status").textContent = loadingMsgs[msgIdx];
+        }, 1400);
+
+        const result = await generateProposalHybrid();
+        clearInterval(msgTimer);
+        state.isGenerating = false;
+
+        const proposal = result.proposal;
+        state.engineUsed = result.engine;
+        state.generated = proposal;
+        state.paletteIndex = proposal.palette && !PALETAS.some((p) => p.id === proposal.palette.id)
+          ? 0
+          : (proposal.defaultPaletteIdx ?? 0);
+        state.variantIndex = 0;
+
+        const activePal = getResultPalettes()[state.paletteIndex] || PALETAS[0];
+        saveRecord({
+          id: "hj_" + Date.now().toString(36),
+          createdAt: new Date().toISOString(),
+          path: state.path,
+          originalName: state.existingName || null,
+          selectedName: proposal.variants[0].name,
+          rubroId: result.engine,
+          rubroLabel: proposal.rubroVisible,
+          zonaId: proposal.zonaCorta,
+          zonaLabel: proposal.zonaVisible,
+          localidadMacro: proposal.localidadMacro || "Jujuy",
+          objetivoId: "entrevista",
+          objetivoLabel: proposal.objetivoLabel,
+          paletaId: activePal.id
+        });
+
+        renderResult();
+        switchView("result");
+      });
+
+      $("#btn-rotate-palette").addEventListener("click", () => {
+        const resultPalettes = getResultPalettes();
+        state.paletteIndex = (state.paletteIndex + 1) % resultPalettes.length;
+        renderResult(true);
+      });
+
+      $("#btn-copy-phrase").addEventListener("click", () => {
+        if (state.generated) copyText(state.generated.phraseMain, "Frase copiada");
+      });
+
+      $("#btn-copy-all").addEventListener("click", () => {
+        if (state.generated) copyText(buildSummaryText(), "Resumen copiado para compartir");
+      });
+
+      $("#btn-download-pdf").addEventListener("click", downloadPDF);
+
+      function openAdminModal() {
+        renderSeedModal();
+        $("#seed-modal").hidden = false;
+      }
+
+      function checkAdminRoute() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1" || window.location.hash === "#admin") {
+          openAdminModal();
+        }
+      }
+
+      window.HorizonteAdmin = {
+        open: openAdminModal,
+        records: readRecords
+      };
+
+      $("#btn-close-seed").addEventListener("click", () => {
+        $("#seed-modal").hidden = true;
+        if (window.location.hash === "#admin") {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      });
+
+      $("#seed-modal").addEventListener("click", (e) => {
+        if (e.target.id === "seed-modal") {
+          $("#seed-modal").hidden = true;
+        }
+      });
+
+      window.addEventListener("hashchange", checkAdminRoute);
+
+      $("#btn-export-json").addEventListener("click", () => {
+        downloadBlob("horizonte-jujeno-territorial.json", JSON.stringify(readRecords(), null, 2), "application/json");
+      });
+
+      $("#btn-export-csv").addEventListener("click", () => {
+        const rows = readRecords();
+        const header = ["id", "createdAt", "path", "originalName", "selectedName", "rubroId", "rubroLabel", "zonaId", "zonaLabel", "localidadMacro", "objetivoId", "objetivoLabel", "paletaId"];
+        const csv = [
+          header.join(","),
+          ...rows.map((r) => header.map((k) => `"${String(r[k] ?? "").replace(/"/g, '""')}"`).join(","))
+        ].join("\n");
+        downloadBlob("horizonte-jujeno-territorial.csv", csv, "text/csv;charset=utf-8");
+      });
+
+      $("#btn-clear-seed").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderSeedModal();
+        showToast("Registros locales borrados");
+      });
+
+      renderSample(0);
+      checkAdminRoute();
+    })();
+  </script>
+</body>
+</html>

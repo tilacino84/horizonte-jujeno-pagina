@@ -1,0 +1,16 @@
+# Variables de entorno y secretos
+.env
+.env.local
+.env.*.local
+
+# Carpetas locales de asistentes / skills
+.agents/
+.claude/
+
+# Dependencias y archivos temporales
+node_modules/
+.vercel/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
