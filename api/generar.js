@@ -13,7 +13,33 @@ const RESPONSE_SCHEMA = {
       enum: ["Capital", "Valles", "Ramal", "Quebrada", "Puna", "Jujuy"]
     },
     objetivoLabel: { type: "STRING" },
-    diagnosis: { type: "STRING" },
+    diagnosisStructured: {
+      type: "OBJECT",
+      properties: {
+        resumenEjecutivo: { type: "STRING" },
+        loQueEstasPerdiendo: { type: "STRING" },
+        oportunidadReal: { type: "STRING" }
+      },
+      required: ["resumenEjecutivo", "loQueEstasPerdiendo", "oportunidadReal"]
+    },
+    offerStrategy: {
+      type: "OBJECT",
+      properties: {
+        ganchoEntrada: { type: "STRING" },
+        comboMargen: { type: "STRING" },
+        defensaPrecio: { type: "STRING" }
+      },
+      required: ["ganchoEntrada", "comboMargen", "defensaPrecio"]
+    },
+    readyTexts: {
+      type: "OBJECT",
+      properties: {
+        cartelFisico: { type: "STRING" },
+        bioRedes: { type: "STRING" },
+        mensajeVenta: { type: "STRING" }
+      },
+      required: ["cartelFisico", "bioRedes", "mensajeVenta"]
+    },
     variants: {
       type: "ARRAY",
       items: {
@@ -41,15 +67,16 @@ const RESPONSE_SCHEMA = {
     },
     phraseMain: { type: "STRING" },
     phraseAlt: { type: "STRING" },
-    ideas: {
+    actionPlan7Days: {
       type: "ARRAY",
       items: {
         type: "OBJECT",
         properties: {
+          day: { type: "STRING" },
           title: { type: "STRING" },
           body: { type: "STRING" }
         },
-        required: ["title", "body"]
+        required: ["day", "title", "body"]
       }
     }
   },
@@ -59,12 +86,14 @@ const RESPONSE_SCHEMA = {
     "zonaCorta",
     "localidadMacro",
     "objetivoLabel",
-    "diagnosis",
+    "diagnosisStructured",
+    "offerStrategy",
+    "readyTexts",
     "variants",
     "palette",
     "phraseMain",
     "phraseAlt",
-    "ideas"
+    "actionPlan7Days"
   ]
 };
 
@@ -109,15 +138,26 @@ function sanitizePalette(pal, fallbackPal) {
 
 function buildSystemInstruction() {
   return [
-    "Sos un estratega de marca y asesor comercial experto en ferias, puestos barriales, comercios independientes y oficios de Jujuy, Argentina.",
-    "Hablás en español argentino/jujeño cercano, claro, directo y sin humo corporativo ni palabras vacías.",
-    "NUNCA uses plantillas genéricas ni frases repetidas. Leé con atención las respuestas de la entrevista del cliente y respondé específicamente a SU producto/oficio, SU diferencial real, SU barrio o feria, SU público y SU objetivo.",
+    "Sos un consultor comercial senior y estratega de marca especializado en emprendedores, feriantes, comercios barriales y oficios de Jujuy, Argentina.",
+    "Hablás en español argentino/jujeño claro, directo, práctico y sin humo ni frases motivacionales vacías.",
+    "REGLA CRÍTICA: NUNCA repitas ni parafrasees literalmente lo que dijo el cliente como si eso fuera un análisis. Tu trabajo es PENSAR POR EL CLIENTE y darle criterio comercial que él todavía no ve: qué plata está dejando sobre la mesa, cómo armar combos/ofertas para subir el ticket promedio, cómo defender su precio frente a la competencia y qué textos exactos usar hoy.",
     "Reglas de salida:",
-    "- diagnosis: 1 o 2 oraciones precisas demostrando que entendiste exactamente qué hace distinto este cliente, a quién le vende y qué debe destacar su marca.",
-    "- variants: exactamente 3 opciones de nombre bien distintas entre sí. Si el camino es 'mejorar-nombre', mantené y elevá el nombre actual en al menos 2 variantes sin borrar su identidad previa. Cada 'note' debe explicar por qué le sirve a ESTE caso puntual.",
-    "- palette: 4 colores HEX (#RRGGBB) pensados para leerse en carteles físicos o placas de celular, con altísimo contraste entre 'bg' (fondo) e 'ink' (letra principal).",
-    "- phraseMain y phraseAlt: frases cortas (máximo 14 palabras), concretas y memorables que reflejen el diferencial real y la zona.",
-    "- ideas: exactamente 4 ideas prácticas aplicables esta semana, redactadas para el rubro, presupuesto y zona real de este cliente (no consejos genéricos de marketing)."
+    "- diagnosisStructured:",
+    "  * resumenEjecutivo: análisis real del comportamiento del comprador en su rubro y zona de Jujuy (qué decide la compra realmente).",
+    "  * loQueEstasPerdiendo: diagnóstico honesto del error o cuello de botella que hoy le hace perder ventas o margen según su canal, precio y traba declarada.",
+    "  * oportunidadReal: palanca comercial concreta que puede capturar esta semana sin gastar de más.",
+    "- offerStrategy:",
+    "  * ganchoEntrada: producto/servicio puerta de entrada con formato claro (y usando su referencia de precio si la dio) para destrabar primeros compradores.",
+    "  * comboMargen: estrategia específica de paquete/combo/adicional para subir el ticket promedio sin regalar trabajo.",
+    "  * defensaPrecio: respuesta textual lista para usar cuando un cliente le dice 'está caro' o pide rebaja.",
+    "- readyTexts:",
+    "  * cartelFisico: estructura exacta en 3 líneas separadas por salto de línea (1) Arriba grande, 2) Centro qué hace + diferencial, 3) Abajo gancho/pago/llamado).",
+    "  * bioRedes: texto listo para pegar en WhatsApp Business / Instagram / Facebook.",
+    "  * mensajeVenta: guion listo para responder consultas por WhatsApp o publicar en grupos barriales con cierre hacia pedido.",
+    "- variants: exactamente 3 nombres comerciales creativos y memorables (no pegues palabras sueltas robóticas). Si el flujo es 'mejorar-nombre', elevá su nombre actual en al menos 2 variantes.",
+    "- palette: 4 colores HEX (#RRGGBB) con altísimo contraste entre 'bg' e 'ink'.",
+    "- phraseMain y phraseAlt: máximo 14 palabras, con gancho comercial real (no un resumen literal).",
+    "- actionPlan7Days: exactamente 4 pasos ordenados ('Día 1 · ...', 'Días 2 y 3 · ...', 'Días 4 y 5 · ...', 'Días 6 y 7 · ...') accionables esta semana según su canal y rubro."
   ].join("\n");
 }
 
@@ -130,9 +170,11 @@ function buildUserPrompt(payload) {
     ? payload.conversation.map((step, i) => `${i + 1}. ${step.question}\n   Respuesta del cliente: ${step.answer}`).join("\n")
     : [
         `1. Qué hace o vende: ${payload.whatYouDo || ""}`,
-        `2. Qué lo hace distinto: ${payload.differential || ""}`,
+        `2. Qué lo diferencia: ${payload.differential || ""}`,
         `3. Dónde labura y a quién le vende: ${payload.customerAndZone || ""}`,
-        `4. Qué quiere lograr y estilo: ${payload.goalAndTone || ""}`
+        `4. Cómo vende hoy y precios/cobro: ${payload.salesAndPricing || ""}`,
+        `5. Qué lo frena o le hace perder ventas: ${payload.painPoint || ""}`,
+        `6. Qué quiere lograr y estilo: ${payload.goalAndTone || ""}`
       ].join("\n");
 
   return [
@@ -141,7 +183,7 @@ function buildUserPrompt(payload) {
     "Entrevista con el cliente:",
     transcript,
     "",
-    "Devolvé únicamente el JSON completo según el esquema solicitado."
+    "Devolvé únicamente el JSON completo según el esquema solicitado, aportando análisis comercial profundo y aplicable."
   ].join("\n");
 }
 
@@ -170,7 +212,7 @@ async function callGemini(payload) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8500);
+  const timeoutId = setTimeout(() => controller.abort(), 9500);
 
   try {
     const response = await fetch(endpoint, {
@@ -211,12 +253,37 @@ async function callGemini(payload) {
         }))
       : localFallback.variants;
 
-    const ideas = Array.isArray(parsed.ideas) && parsed.ideas.length >= 4
-      ? parsed.ideas.slice(0, 4).map((idea) => ({
-          title: String(idea.title || "Idea práctica"),
-          body: String(idea.body || "")
+    const actionPlan7Days = Array.isArray(parsed.actionPlan7Days) && parsed.actionPlan7Days.length >= 4
+      ? parsed.actionPlan7Days.slice(0, 4).map((step, i) => ({
+          day: String(step.day || localFallback.actionPlan7Days[i].day),
+          title: String(step.title || localFallback.actionPlan7Days[i].title),
+          body: String(step.body || localFallback.actionPlan7Days[i].body)
         }))
-      : localFallback.ideas;
+      : localFallback.actionPlan7Days;
+
+    const diagObj = parsed.diagnosisStructured && typeof parsed.diagnosisStructured === "object"
+      ? {
+          resumenEjecutivo: String(parsed.diagnosisStructured.resumenEjecutivo || localFallback.diagnosisStructured.resumenEjecutivo),
+          loQueEstasPerdiendo: String(parsed.diagnosisStructured.loQueEstasPerdiendo || localFallback.diagnosisStructured.loQueEstasPerdiendo),
+          oportunidadReal: String(parsed.diagnosisStructured.oportunidadReal || localFallback.diagnosisStructured.oportunidadReal)
+        }
+      : localFallback.diagnosisStructured;
+
+    const offerObj = parsed.offerStrategy && typeof parsed.offerStrategy === "object"
+      ? {
+          ganchoEntrada: String(parsed.offerStrategy.ganchoEntrada || localFallback.offerStrategy.ganchoEntrada),
+          comboMargen: String(parsed.offerStrategy.comboMargen || localFallback.offerStrategy.comboMargen),
+          defensaPrecio: String(parsed.offerStrategy.defensaPrecio || localFallback.offerStrategy.defensaPrecio)
+        }
+      : localFallback.offerStrategy;
+
+    const readyObj = parsed.readyTexts && typeof parsed.readyTexts === "object"
+      ? {
+          cartelFisico: String(parsed.readyTexts.cartelFisico || localFallback.readyTexts.cartelFisico),
+          bioRedes: String(parsed.readyTexts.bioRedes || localFallback.readyTexts.bioRedes),
+          mensajeVenta: String(parsed.readyTexts.mensajeVenta || localFallback.readyTexts.mensajeVenta)
+        }
+      : localFallback.readyTexts;
 
     const validMacros = ["Capital", "Valles", "Ramal", "Quebrada", "Puna", "Jujuy"];
     const macro = validMacros.includes(parsed.localidadMacro)
@@ -228,17 +295,24 @@ async function callGemini(payload) {
       model,
       proposal: {
         rubroVisible: String(parsed.rubroVisible || localFallback.rubroVisible),
+        verticalId: localFallback.verticalId,
+        frictionId: localFallback.frictionId,
+        channelLabel: localFallback.channelLabel,
         zonaVisible: String(parsed.zonaVisible || localFallback.zonaVisible),
         zonaCorta: String(parsed.zonaCorta || localFallback.zonaCorta),
         localidadMacro: macro,
         objetivoLabel: String(parsed.objetivoLabel || localFallback.objetivoLabel),
-        diagnosis: String(parsed.diagnosis || localFallback.diagnosis),
+        diagnosis: `${diagObj.resumenEjecutivo} ${diagObj.loQueEstasPerdiendo} ${diagObj.oportunidadReal}`,
+        diagnosisStructured: diagObj,
+        offerStrategy: offerObj,
+        readyTexts: readyObj,
+        actionPlan7Days,
         variants,
         defaultPaletteIdx: 0,
         palette: sanitizePalette(parsed.palette, localFallback.palette),
         phraseMain: String(parsed.phraseMain || localFallback.phraseMain),
         phraseAlt: String(parsed.phraseAlt || localFallback.phraseAlt),
-        ideas
+        ideas: actionPlan7Days.map((s) => ({ title: `${s.day}: ${s.title}`, body: s.body }))
       }
     };
   } catch (err) {
@@ -252,7 +326,45 @@ async function callGemini(payload) {
   }
 }
 
-module.exports = async function handler(req, res) {
+async function processPayload(payload) {
+  const hasContent = Boolean(
+    String(payload.whatYouDo || "").trim() ||
+    (Array.isArray(payload.conversation) && payload.conversation.some((c) => String(c.answer || "").trim()))
+  );
+
+  if (!hasContent) {
+    return {
+      statusCode: 400,
+      body: { ok: false, error: "Necesitamos que nos cuentes qué hacés o vendés." }
+    };
+  }
+
+  const aiResult = await callGemini(payload);
+  if (aiResult.ok) {
+    return {
+      statusCode: 200,
+      body: {
+        ok: true,
+        engine: "gemini",
+        model: aiResult.model,
+        proposal: aiResult.proposal
+      }
+    };
+  }
+
+  const fallbackProposal = semantic.buildDynamicProposal(payload);
+  return {
+    statusCode: 200,
+    body: {
+      ok: true,
+      engine: "semantic-local",
+      reason: aiResult.reason,
+      proposal: fallbackProposal
+    }
+  };
+}
+
+async function vercelHandler(req, res) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
 
@@ -277,35 +389,10 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const hasContent = Boolean(
-    String(payload.whatYouDo || "").trim() ||
-    (Array.isArray(payload.conversation) && payload.conversation.some((c) => String(c.answer || "").trim()))
-  );
+  const result = await processPayload(payload);
+  res.statusCode = result.statusCode;
+  res.end(JSON.stringify(result.body));
+}
 
-  if (!hasContent) {
-    res.statusCode = 400;
-    res.end(JSON.stringify({ ok: false, error: "Necesitamos que nos cuentes qué hacés o vendés." }));
-    return;
-  }
-
-  const aiResult = await callGemini(payload);
-  if (aiResult.ok) {
-    res.statusCode = 200;
-    res.end(JSON.stringify({
-      ok: true,
-      engine: "gemini",
-      model: aiResult.model,
-      proposal: aiResult.proposal
-    }));
-    return;
-  }
-
-  const fallbackProposal = semantic.buildDynamicProposal(payload);
-  res.statusCode = 200;
-  res.end(JSON.stringify({
-    ok: true,
-    engine: "semantic-local",
-    reason: aiResult.reason,
-    proposal: fallbackProposal
-  }));
-};
+vercelHandler.processPayload = processPayload;
+module.exports = vercelHandler;

@@ -1109,6 +1109,136 @@
       color: var(--ink);
     }
 
+    .diagnosis-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 740px) {
+      .diagnosis-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .diag-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(24, 20, 18, 0.11);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .diag-box--warn {
+      background: rgba(200, 75, 36, 0.08);
+      border-color: rgba(200, 75, 36, 0.28);
+    }
+
+    .diag-box--ok {
+      background: rgba(46, 90, 68, 0.08);
+      border-color: rgba(46, 90, 68, 0.25);
+    }
+
+    .diag-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+
+    .diag-box--ok .diag-label { color: #244a37; }
+
+    .diag-copy {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 740px) {
+      .strategy-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .strategy-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(24, 20, 18, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .strategy-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .scripts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 740px) {
+      .scripts-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .script-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(24, 20, 18, 0.13);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      justify-content: space-between;
+    }
+
+    .script-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .script-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .script-pre {
+      font-family: inherit;
+      font-size: 12.8px;
+      line-height: 1.46;
+      color: var(--ink-soft);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .idea-day {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 2px;
+    }
+
     .sub-input { margin-top: 10px; }
 
     .form-error {
@@ -1853,7 +1983,7 @@
             <div class="progress-track" aria-hidden="true">
               <div id="progress-fill" class="progress-fill"></div>
             </div>
-            <span id="progress-label" class="progress-label">Pregunta 1 de 4</span>
+            <span id="progress-label" class="progress-label">Pregunta 1 de 6</span>
           </div>
 
           <div id="interview-history" class="interview-history" hidden aria-label="Tus respuestas anteriores"></div>
@@ -1929,10 +2059,23 @@
 
           <article id="diagnosis-card" class="diagnosis-card paper-glass">
             <div class="diagnosis-head">
-              <span class="kit-kicker">Lo que entendimos de tu laburo</span>
-              <span id="result-engine-badge" class="engine-pill">IA a medida</span>
+              <span class="kit-kicker">Diagnóstico comercial real</span>
+              <span id="result-engine-badge" class="engine-pill">Análisis comercial</span>
             </div>
-            <p id="diagnosis-text" class="diagnosis-text"></p>
+            <div class="diagnosis-grid">
+              <div class="diag-box">
+                <span class="diag-label">Cómo compra tu rubro</span>
+                <p id="diag-resumen" class="diag-copy"></p>
+              </div>
+              <div class="diag-box diag-box--warn">
+                <span class="diag-label">Dónde perdés ventas hoy</span>
+                <p id="diag-perdida" class="diag-copy"></p>
+              </div>
+              <div class="diag-box diag-box--ok">
+                <span class="diag-label">Tu oportunidad real</span>
+                <p id="diag-oportunidad" class="diag-copy"></p>
+              </div>
+            </div>
           </article>
 
           <div class="result-grid">
@@ -1963,8 +2106,69 @@
             <article class="kit-card kit-card--full paper-glass">
               <div class="kit-head">
                 <div>
-                  <div class="kit-kicker">Bajado a tierra · Para aplicar esta semana</div>
-                  <h3 class="kit-title">4 ideas concretas para vender más</h3>
+                  <div class="kit-kicker">Rentabilidad y ticket promedio</div>
+                  <h3 class="kit-title">Estrategia de oferta, combos y defensa de precio</h3>
+                </div>
+              </div>
+              <div class="strategy-grid">
+                <div class="strategy-box">
+                  <span class="strategy-tag">01 · Oferta gancho de entrada</span>
+                  <p id="offer-gancho" class="diag-copy"></p>
+                </div>
+                <div class="strategy-box">
+                  <span class="strategy-tag">02 · Combo para subir el ticket</span>
+                  <p id="offer-combo" class="diag-copy"></p>
+                </div>
+                <div class="strategy-box">
+                  <span class="strategy-tag">03 · Cómo defender tu precio</span>
+                  <p id="offer-defensa" class="diag-copy"></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="kit-card kit-card--full paper-glass">
+              <div class="kit-head">
+                <div>
+                  <div class="kit-kicker">Copiá y pegá hoy mismo</div>
+                  <h3 class="kit-title">Textos listos para cartel, perfil y WhatsApp</h3>
+                </div>
+              </div>
+              <div class="scripts-grid">
+                <div class="script-card">
+                  <div>
+                    <div class="script-head">
+                      <span class="script-title">Cartel físico (3 líneas)</span>
+                      <button type="button" id="btn-copy-cartel" class="btn-mini">Copiar</button>
+                    </div>
+                    <pre id="script-cartel" class="script-pre"></pre>
+                  </div>
+                </div>
+                <div class="script-card">
+                  <div>
+                    <div class="script-head">
+                      <span class="script-title">Bio de WhatsApp / Redes</span>
+                      <button type="button" id="btn-copy-bio" class="btn-mini">Copiar</button>
+                    </div>
+                    <pre id="script-bio" class="script-pre"></pre>
+                  </div>
+                </div>
+                <div class="script-card">
+                  <div>
+                    <div class="script-head">
+                      <span class="script-title">Guion de respuesta y venta</span>
+                      <button type="button" id="btn-copy-mensaje" class="btn-mini">Copiar</button>
+                    </div>
+                    <pre id="script-mensaje" class="script-pre"></pre>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="kit-card kit-card--full paper-glass">
+              <div class="kit-head">
+                <div>
+                  <div class="kit-kicker">Bajado a tierra · Paso a paso</div>
+                  <h3 class="kit-title">Plan de acción de 7 días para vender más</h3>
                 </div>
               </div>
               <ul id="ideas-list" class="ideas-list"></ul>
@@ -2043,6 +2247,7 @@
       "use strict";
 
       window.HORIZONTE_CONFIG = window.HORIZONTE_CONFIG || {
+        apiEndpoint: "/api/generar",
         syncEndpoint: ""
       };
 
@@ -2161,20 +2366,57 @@
           ]
         },
         {
+          key: "salesAndPricing",
+          shortLabel: "Canal y precios",
+          title: "¿Cómo <em>vendés y cobrás</em> hoy?",
+          sub: "Contanos por dónde te compran hoy, qué precio promedio manejás o cómo te pagan.",
+          label: "4. ¿Por dónde vendés hoy, a qué precio aproximado y cómo cobrás?",
+          hint: "Canal, precio y cobro",
+          placeholder: "Ej: Vendo en puesto los sábados y por estados de WhatsApp, docena a $8.000, efectivo y transferencia...",
+          errorMsg: "Contanos por dónde vendés o cómo cobrás hoy para armar la estrategia de precios.",
+          helpersCaption: "Tocá lo que aplique a tu forma de vender:",
+          helpers: [
+            "Puesto en feria o calle",
+            "Estados y mensajes de WhatsApp",
+            "Grupos de Facebook / Instagram",
+            "A domicilio o por encargo",
+            "Acepto transferencia / Mercado Pago",
+            "Solo efectivo por ahora"
+          ]
+        },
+        {
+          key: "painPoint",
+          shortLabel: "Traba actual",
+          title: "¿Qué te está <em>frenando hoy</em>?",
+          sub: "Sé honesto: detectar el punto donde perdés ventas nos deja armarte una solución real y no humo.",
+          label: "5. ¿Cuál es tu mayor traba o problema para vender más?",
+          hint: "Tu cuello de botella",
+          placeholder: "Ej: La gente pregunta el precio por WhatsApp y no compra / Me pelean el precio con el puesto de al lado / Vendo solo el sábado...",
+          errorMsg: "Contanos qué es lo que más te cuesta o te frena hoy al vender.",
+          helpersCaption: "Problemas comunes (tocá si te pasa alguno):",
+          helpers: [
+            "Me pelean mucho el precio o regatean",
+            "Pasan de largo y no frenan en el puesto",
+            "Preguntan precio por WhatsApp y no cierran",
+            "Vendo solo un día de feria y flojo en semana",
+            "Todavía no me conocen ni confían de entrada"
+          ]
+        },
+        {
           key: "goalAndTone",
-          shortLabel: "Objetivo y estilo",
-          title: "Última: ¿qué querés <em>lograr primero</em>?",
-          sub: "Elegí o escribí tu prioridad de ventas hoy y con qué estilo querés que te vean.",
-          label: "4. ¿Cuál es tu meta inmediata y qué estilo te representa?",
-          hint: "Tu prioridad hoy",
-          placeholder: "Ej: Que la gente frene en el puesto y se vea prolijo pero cercano / Vender más por WhatsApp y Facebook...",
+          shortLabel: "Meta y estilo",
+          title: "Última: ¿qué querés <em>lograr este mes</em>?",
+          sub: "Elegí o escribí tu prioridad en los próximos 30 días y con qué estilo querés que te vean.",
+          label: "6. ¿Cuál es tu meta inmediata y qué estilo te representa?",
+          hint: "Tu prioridad a 30 días",
+          placeholder: "Ej: Subir mis ventas en la semana sin bajar el precio / Que la gente frene apenas vea el cartel...",
           errorMsg: "Contanos o tocá qué necesitás lograr primero.",
           helpersCaption: "Tocá una prioridad para usarla o combinarla:",
           helpers: [
+            "Subir ventas sin bajar precios · Serio y confiable",
+            "Vender más por WhatsApp y redes · Llamativo",
             "Que la gente frene en mi puesto · Cercano y popular",
-            "Vender más por Facebook y WhatsApp · Llamativo",
-            "Verme más prolijo y cobrar mejor · Serio y confiable",
-            "Diferenciarme de los otros puestos · Con sello jujeño"
+            "Generar clientes fijos toda la semana · Con sello jujeño"
           ]
         }
       ];
@@ -2189,6 +2431,8 @@
           whatYouDo: "",
           differential: "",
           customerAndZone: "",
+          salesAndPricing: "",
+          painPoint: "",
           goalAndTone: ""
         },
         paletteIndex: 0,
@@ -2642,6 +2886,8 @@
           whatYouDo: state.answers.whatYouDo,
           differential: state.answers.differential,
           customerAndZone: state.answers.customerAndZone,
+          salesAndPricing: state.answers.salesAndPricing,
+          painPoint: state.answers.painPoint,
           goalAndTone: state.answers.goalAndTone,
           conversation: INTERVIEW_STEPS.map((step) => ({
             question: step.label,
@@ -2649,11 +2895,12 @@
           }))
         };
 
+        const apiEndpoint = (window.HORIZONTE_CONFIG && window.HORIZONTE_CONFIG.apiEndpoint) || "/api/generar";
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 11000);
+        const timer = setTimeout(() => controller.abort(), 11500);
 
         try {
-          const res = await fetch("/api/generar", {
+          const res = await fetch(apiEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             signal: controller.signal,
@@ -2716,8 +2963,26 @@
         const variant = g.variants[state.variantIndex % g.variants.length];
 
         $("#result-context").innerHTML = `<strong>${escapeHtml(g.rubroVisible)}</strong> · ${escapeHtml(g.zonaVisible)}`;
-        $("#diagnosis-text").textContent = g.diagnosis || "";
-        $("#result-engine-badge").textContent = state.engineUsed === "gemini" ? "IA a medida · Gemini" : "Análisis semántico local";
+
+        const diagStruct = g.diagnosisStructured || {
+          resumenEjecutivo: g.diagnosis || "",
+          loQueEstasPerdiendo: "",
+          oportunidadReal: ""
+        };
+        $("#diag-resumen").textContent = diagStruct.resumenEjecutivo || "";
+        $("#diag-perdida").textContent = diagStruct.loQueEstasPerdiendo || "";
+        $("#diag-oportunidad").textContent = diagStruct.oportunidadReal || "";
+        $("#result-engine-badge").textContent = state.engineUsed === "gemini" ? "IA Comercial · Gemini" : "Diagnóstico Comercial Local";
+
+        const offer = g.offerStrategy || {};
+        $("#offer-gancho").textContent = offer.ganchoEntrada || "";
+        $("#offer-combo").textContent = offer.comboMargen || "";
+        $("#offer-defensa").textContent = offer.defensaPrecio || "";
+
+        const scripts = g.readyTexts || {};
+        $("#script-cartel").textContent = scripts.cartelFisico || "";
+        $("#script-bio").textContent = scripts.bioRedes || "";
+        $("#script-mensaje").textContent = scripts.mensajeVenta || "";
 
         const poster = $("#brand-poster");
         poster.style.background = pal.bg;
@@ -2793,14 +3058,18 @@
 
         const ideasEl = $("#ideas-list");
         ideasEl.innerHTML = "";
-        g.ideas.forEach((idea, idx) => {
+        const planItems = Array.isArray(g.actionPlan7Days) && g.actionPlan7Days.length
+          ? g.actionPlan7Days
+          : (g.ideas || []).map((i, idx) => ({ day: `Paso 0${idx + 1}`, title: i.title, body: i.body }));
+        planItems.forEach((step, idx) => {
           const li = document.createElement("li");
           li.className = "idea-item";
           li.innerHTML = `
             <span class="idea-num">0${idx + 1}</span>
             <div>
-              <div class="idea-title">${idea.title}</div>
-              <p class="idea-body">${idea.body}</p>
+              <span class="idea-day">${escapeHtml(step.day || `Paso 0${idx + 1}`)}</span>
+              <div class="idea-title">${escapeHtml(step.title)}</div>
+              <p class="idea-body">${escapeHtml(step.body)}</p>
             </div>
           `;
           ideasEl.appendChild(li);
@@ -2823,14 +3092,34 @@
         const resultPalettes = getResultPalettes();
         const pal = resultPalettes[state.paletteIndex % resultPalettes.length];
         const v = g.variants[state.variantIndex % g.variants.length];
+        const d = g.diagnosisStructured || {};
+        const o = g.offerStrategy || {};
+        const s = g.readyTexts || {};
+        const plan = Array.isArray(g.actionPlan7Days) && g.actionPlan7Days.length
+          ? g.actionPlan7Days.map((p, idx) => `${idx + 1}. [${p.day}] ${p.title}: ${p.body}`)
+          : (g.ideas || []).map((i, idx) => `${idx + 1}. ${i.title}: ${i.body}`);
         return [
           `${v.name} — ${v.subtitle}`,
-          g.diagnosis ? `Enfoque: ${g.diagnosis}` : "",
           `Frase: "${g.phraseMain}"`,
           `Colores (${pal.name}): Fondo ${pal.bg} | Letra ${pal.ink} | Acento ${pal.accent} | Detalle ${pal.detail}`,
           "",
-          "Ideas para vender más:",
-          ...g.ideas.map((i, idx) => `${idx + 1}. ${i.title}: ${i.body}`),
+          "DIAGNÓSTICO COMERCIAL:",
+          d.resumenEjecutivo ? `- Rubro: ${d.resumenEjecutivo}` : "",
+          d.loQueEstasPerdiendo ? `- Dónde perdés ventas hoy: ${d.loQueEstasPerdiendo}` : "",
+          d.oportunidadReal ? `- Oportunidad real: ${d.oportunidadReal}` : "",
+          "",
+          "ESTRATEGIA DE OFERTA Y PRECIOS:",
+          o.ganchoEntrada ? `- Gancho de entrada: ${o.ganchoEntrada}` : "",
+          o.comboMargen ? `- Combo para subir ticket: ${o.comboMargen}` : "",
+          o.defensaPrecio ? `- Defensa de precio: ${o.defensaPrecio}` : "",
+          "",
+          "TEXTOS LISTOS PARA USAR:",
+          s.cartelFisico ? `Cartel:\n${s.cartelFisico}` : "",
+          s.bioRedes ? `Bio redes/WhatsApp:\n${s.bioRedes}` : "",
+          s.mensajeVenta ? `Guion de venta:\n${s.mensajeVenta}` : "",
+          "",
+          "PLAN DE ACCIÓN DE 7 DÍAS:",
+          ...plan,
           "",
           "Armado gratis en Horizonte Jujeño"
         ].filter(Boolean).join("\n");
@@ -2893,21 +3182,45 @@
         const phraseLines = doc.splitTextToSize(`"${g.phraseMain}"`, contentW);
         doc.text(phraseLines, margin, Math.min(64, afterNameY + 10));
 
-        let y = 85;
-        if (g.diagnosis) {
-          doc.setTextColor(75, 68, 62);
-          doc.setFont("helvetica", "italic");
-          doc.setFontSize(9.2);
-          const diagLines = doc.splitTextToSize(g.diagnosis, contentW);
-          doc.text(diagLines, margin, y);
-          y += diagLines.length * 4.3 + 5;
-        }
+        let y = 84;
+        const diagStruct = g.diagnosisStructured || {
+          resumenEjecutivo: g.diagnosis || "",
+          loQueEstasPerdiendo: "",
+          oportunidadReal: ""
+        };
 
         doc.setTextColor(25, 22, 20);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(11);
+        doc.text("DIAGNÓSTICO COMERCIAL", margin, y);
+        y += 5;
+
+        const diagBlocks = [
+          { label: "Comportamiento del rubro", text: diagStruct.resumenEjecutivo },
+          { label: "Dónde perdés ventas hoy", text: diagStruct.loQueEstasPerdiendo },
+          { label: "Tu oportunidad real", text: diagStruct.oportunidadReal }
+        ].filter((b) => b.text);
+
+        diagBlocks.forEach((blk) => {
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8.8);
+          doc.setTextColor(...accRgb);
+          doc.text(blk.label.toUpperCase(), margin, y);
+          y += 4;
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9.2);
+          doc.setTextColor(55, 50, 46);
+          const lines = doc.splitTextToSize(blk.text, contentW);
+          doc.text(lines, margin, y);
+          y += lines.length * 4.2 + 3.5;
+        });
+
+        y += 2;
+        doc.setTextColor(25, 22, 20);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
         doc.text(`PALETA DE COLORES SUGERIDA — ${pal.name.toUpperCase()}`, margin, y);
-        y += 6;
+        y += 5.5;
 
         const sw = [
           { label: "Fondo cartel", hex: pal.bg, rgb: bgRgb },
@@ -2920,44 +3233,116 @@
           const x = margin + idx * (boxW + 3);
           doc.setFillColor(...s.rgb);
           doc.setDrawColor(210, 205, 198);
-          doc.roundedRect(x, y, boxW, 13, 2, 2, "FD");
+          doc.roundedRect(x, y, boxW, 11, 2, 2, "FD");
           doc.setTextColor(35, 32, 30);
           doc.setFont("helvetica", "bold");
-          doc.setFontSize(8.5);
-          doc.text(s.label, x, y + 18);
+          doc.setFontSize(8.2);
+          doc.text(s.label, x, y + 15.5);
           doc.setFont("helvetica", "normal");
           doc.setTextColor(100, 95, 90);
-          doc.text(s.hex, x, y + 22.5);
+          doc.text(s.hex, x, y + 19.5);
         });
 
-        y += 29;
+        y += 25;
         doc.setTextColor(70, 65, 60);
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(9.5);
+        doc.setFontSize(9);
         const tipLines = doc.splitTextToSize(pal.tip, contentW);
         doc.text(tipLines, margin, y);
-        y += tipLines.length * 4.5 + 8;
+        y += tipLines.length * 4.2 + 6;
 
+        const offer = g.offerStrategy || {};
+        if (offer.ganchoEntrada || offer.comboMargen || offer.defensaPrecio) {
+          doc.setTextColor(25, 22, 20);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(11);
+          doc.text("ESTRATEGIA DE OFERTA, COMBOS Y PRECIO", margin, y);
+          y += 5.5;
+
+          [
+            { title: "01. Gancho de entrada", body: offer.ganchoEntrada },
+            { title: "02. Combo para subir el ticket", body: offer.comboMargen },
+            { title: "03. Cómo defender tu precio", body: offer.defensaPrecio }
+          ].filter((x) => x.body).forEach((item) => {
+            const lines = doc.splitTextToSize(item.body, contentW - 10);
+            const h = 9 + lines.length * 4.1;
+            if (y + h > 272) {
+              doc.addPage();
+              y = 18;
+            }
+            doc.setFillColor(248, 245, 240);
+            doc.roundedRect(margin, y, contentW, h, 2, 2, "F");
+            doc.setTextColor(...accRgb);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9.2);
+            doc.text(item.title, margin + 4, y + 5.5);
+            doc.setTextColor(55, 52, 48);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8.9);
+            doc.text(lines, margin + 4, y + 10.5);
+            y += h + 3.5;
+          });
+        }
+
+        doc.addPage();
+        y = 20;
+
+        const scripts = g.readyTexts || {};
         doc.setTextColor(25, 22, 20);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(12);
-        doc.text("4 IDEAS PRÁCTICAS PARA VENDER MÁS HOY", margin, y);
-        y += 7;
+        doc.text("TEXTOS LISTOS PARA COPIAR Y USAR HOY", margin, y);
+        y += 6.5;
 
-        g.ideas.forEach((idea, idx) => {
+        [
+          { title: "Cartel físico (3 líneas)", body: scripts.cartelFisico },
+          { title: "Bio para WhatsApp Business / Redes", body: scripts.bioRedes },
+          { title: "Guion de respuesta y venta por mensaje", body: scripts.mensajeVenta }
+        ].filter((x) => x.body).forEach((item) => {
+          const lines = doc.splitTextToSize(item.body, contentW - 10);
+          const h = 10 + lines.length * 4.2;
           doc.setFillColor(248, 245, 240);
-          const bodyLines = doc.splitTextToSize(idea.body, contentW - 14);
-          const cardH = 11 + bodyLines.length * 4.4;
+          doc.roundedRect(margin, y, contentW, h, 2, 2, "F");
+          doc.setTextColor(...accRgb);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9.5);
+          doc.text(item.title, margin + 4, y + 6);
+          doc.setTextColor(45, 42, 38);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9);
+          doc.text(lines, margin + 4, y + 11);
+          y += h + 4;
+        });
+
+        y += 4;
+        doc.setTextColor(25, 22, 20);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("PLAN DE ACCIÓN DE 7 DÍAS", margin, y);
+        y += 6.5;
+
+        const planItems = Array.isArray(g.actionPlan7Days) && g.actionPlan7Days.length
+          ? g.actionPlan7Days
+          : (g.ideas || []).map((i, idx) => ({ day: `Paso 0${idx + 1}`, title: i.title, body: i.body }));
+
+        planItems.forEach((step, idx) => {
+          const bodyLines = doc.splitTextToSize(step.body, contentW - 12);
+          const cardH = 11 + bodyLines.length * 4.3;
+          if (y + cardH > 270) {
+            doc.addPage();
+            y = 20;
+          }
+          doc.setFillColor(248, 245, 240);
           doc.roundedRect(margin, y, contentW, cardH, 2.5, 2.5, "F");
 
           doc.setTextColor(...accRgb);
           doc.setFont("helvetica", "bold");
-          doc.setFontSize(10);
-          doc.text(`0${idx + 1}. ${idea.title}`, margin + 5, y + 6.5);
+          doc.setFontSize(9.6);
+          doc.text(`0${idx + 1}. ${step.day} — ${step.title}`, margin + 5, y + 6.5);
 
           doc.setTextColor(55, 52, 48);
           doc.setFont("helvetica", "normal");
-          doc.setFontSize(9.3);
+          doc.setFontSize(9);
           doc.text(bodyLines, margin + 5, y + 12);
 
           y += cardH + 4;
@@ -3159,6 +3544,21 @@
 
       $("#btn-copy-phrase").addEventListener("click", () => {
         if (state.generated) copyText(state.generated.phraseMain, "Frase copiada");
+      });
+
+      $("#btn-copy-cartel").addEventListener("click", () => {
+        const txt = state.generated?.readyTexts?.cartelFisico;
+        if (txt) copyText(txt, "Estructura de cartel copiada");
+      });
+
+      $("#btn-copy-bio").addEventListener("click", () => {
+        const txt = state.generated?.readyTexts?.bioRedes;
+        if (txt) copyText(txt, "Bio para redes copiada");
+      });
+
+      $("#btn-copy-mensaje").addEventListener("click", () => {
+        const txt = state.generated?.readyTexts?.mensajeVenta;
+        if (txt) copyText(txt, "Guion de venta copiado");
       });
 
       $("#btn-copy-all").addEventListener("click", () => {
