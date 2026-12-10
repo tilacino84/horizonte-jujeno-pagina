@@ -1,0 +1,8 @@
+{
+  "name": "horizonte-jujeno-pagina",
+  "deploy": {
+    "install": "echo 'Static site - skipping npm install'",
+    "build": "mkdir -p dist && cp index.html semantic-engine.js dist/ && cp -r assets dist/",
+    "output_directory": "dist"
+  }
+}

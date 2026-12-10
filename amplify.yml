@@ -2,12 +2,11 @@ version: 1
 frontend:
   phases:
     build:
-      commands: []
+      commands:
+        - mkdir -p dist && cp index.html semantic-engine.js dist/ && cp -r assets dist/
   artifacts:
-    baseDirectory: /
+    baseDirectory: dist
     files:
-      - index.html
-      - semantic-engine.js
-      - assets/**/*
+      - '**/*'
   cache:
     paths: []
